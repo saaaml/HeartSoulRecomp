@@ -13,6 +13,47 @@ Rules for this log:
 
 ---
 
+## 2026-12-21: crash opening the PC box (0.4.9)
+
+### Done
+
+- **Reported:** the game crashed when the owner opened a PC box to store a
+  mon (Mangmi Air X, 0.4.8).
+- **Crash log** (`adb logcat -b crash -d`, read-only): two identical crashes
+  (2026-12-20 22:03 and 2026-12-21 03:11), SIGSEGV in `CpuFastSet` <-
+  `LoadPaletteFast` <- `LoadSpritePalette` <- a static function, fault
+  address `0x5010501050105010`. The APK's `libmain.so` is stripped, but its
+  exported symbols place the static frames: they follow `StorePokemonInBox`,
+  and clang emits a file's static functions after its global ones, so they
+  are in `pokemon_storage_system.c`. Disassembly (`xcrun llvm-objdump`, which
+  reads ELF arm64) shows the faulting call is `CreateDisplayMonSprite`,
+  inlined into the box's init task, right after our 0.4.2 NULL check.
+- **Cause:** `sStorage` comes from `Alloc`, which keeps the heap's old
+  contents, and `CreateDisplayMonSprite` reads `displayMonPalette` before any
+  mon is shown. The 0.4.2 fix only caught NULL (a fresh heap, as in the
+  headless trade test); after other screens the field holds leftover data.
+  That is why it crashed only sometimes.
+- **Fix** (`src/pokemon_storage_system.c`, behind `PORTABLE`): `AllocZeroed`
+  in `EnterPokeStorage` and `CB2_ReturnToPokeStorage`, so the field is always
+  NULL and the 0.4.2 blank palette takes over. Not compiled locally (the Mac
+  lacks the generated headers, no Docker any more for the headless build);
+  the Actions build is the compile check.
+- Also in the log: a crash at 04:07 in `StringExpandPlaceholders` from
+  `Debug_GenerateListTrainerMenu` (`src/debug.c`), the debug menu's Trainers
+  page. Not fixed: debug tool, and that page was on the avoid list.
+- Version 0.4.9 (`versionCode` 14).
+- zsh note for the clang syntax-check pipeline: unquoted `$FLAGS` does not
+  split into words in zsh; use `${=FLAGS}`.
+
+### Next
+
+1. The owner runs the Android workflow, updates with EXPORT/IMPORT, and
+   opens and uses the PC boxes several times, including after other menus.
+2. The signing key (see earlier entries).
+3. Older items: message box frames after a call; BAG scrolling.
+
+---
+
 ## 2026-12-19: OPTION tab, settings without restarting (0.4.8)
 
 ### Done
