@@ -13,6 +13,57 @@ Rules for this log:
 
 ---
 
+## 2026-12-21: battle crash when a Substitute breaks; fork identity (0.4.10)
+
+### Done
+
+- **Release build:** the workflow with the new secrets built a signed
+  `app-release.apk` (certificate SHA-256 `77:CE:52:AD...` read from its v2
+  signing block with a small script, `keytool -printcert` cannot read v2-only
+  APKs). Moved the Mangmi from debug 0.4.9 to it, the last uninstall needed
+  (save SHA-1 `647311b3...` before and after; backup
+  `port/out/airx-save-backup-2026-12-21-v0.4.9-debug.sav`, automatic backups
+  in `port/out/airx-backups-2026-12-21-v0.4.9-debug/`).
+- **Reported:** a crash during a battle on the signed 0.4.9. Crash log:
+  SIGSEGV at address 0 (11:38, and the same chain at 05:36 on the debug
+  build). Frames placed with the release library's exported symbols and its
+  relocations: `PlayAnimation` (`battle_script_commands.c`) <-
+  `RunTurnActionsFunctions` calling `sTurnActionsFuncsTable[]`, where
+  `HandleAction_RunBattleScript` tail-calls the script command, which
+  tail-calls `PlayAnimation`. Registers: animId 1 =
+  `B_ANIM_SUBSTITUTE_FADE`, `argPtr` NULL.
+- **Cause:** `playanimation`'s argument defaults to NULL and most scripts
+  leave it out; `PlayAnimation` reads `*argPtr` in every branch.
+  `BattleScript_SubstituteFade` (a Substitute breaking) takes a branch that
+  reads it whatever the battle scene option. Guess: most other argument-less
+  animations are skipped by the owner's battle scene setting, which is why
+  battles do not crash all the time. aabrole's
+  `SAFE_BtlController_EmitBattleAnimation` guard is dead code since upstream
+  moved the logic into `PlayAnimation`.
+- **Fix** (behind `PORTABLE`): a NULL `argPtr` points at a zero. Not compiled
+  locally. Version 0.4.10 (`versionCode` 15); the 0.4.9 release was not
+  published, 0.4.10 replaces it.
+- **Fork identity:** this is sam-ling's fork of aabrole's port. The 36 fork
+  commits after v0.4.0 (`4b6e386e8f`) had gone out as aabrole's noreply
+  address (from the inherited CLAUDE.md and local git config). Rewritten to
+  Sam Ling <24444755+sam-ling@users.noreply.github.com> with filter-branch
+  (trees identical, aabrole's history untouched) and force-pushed with the
+  owner's OK; local branch `backup/before-author-rewrite` keeps the old
+  hashes. CLAUDE.md and the repo's git config updated.
+- **README** rewritten for the fork and 0.4.10 (pushed with the release so
+  its download link is not broken before then).
+
+### Next
+
+1. The owner runs the workflow (signed 0.4.10), installs it over 0.4.9 (no
+   uninstall from now on), plays a battle with a Substitute if possible.
+2. Release v0.4.10 on the website: asset `HeartSoulRecomp-0.4.10.apk`, notes
+   in `port/out/release-0.4.10/release-notes.md`. Then push the README and
+   this log.
+3. Older items: message box frames after a call; BAG scrolling.
+
+---
+
 ## 2026-12-21: crash opening the PC box (0.4.9)
 
 ### Done
