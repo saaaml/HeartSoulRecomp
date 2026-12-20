@@ -29,6 +29,9 @@ Mangmi Air X (one screen, adb model `AIR_X`).
   aabrole's and keep their name; everything after is the fork's.
 - Changes to shared game code (`src/`, `include/`, `data/`, `asm/`, `sound/`)
   go behind `#ifdef PORTABLE` so the GBA ROM still builds unchanged.
+  Exception: bug fixes cherry-picked from upstream pokeemerald-expansion
+  (remote `rhh`) may go in unwrapped, one per commit, naming the upstream PR
+  and commit in the message. Leave out parts that only add asserts.
 - Test on the device before calling anything working. Do not send blind
   input to the device over adb. The owner plays and reports.
 - Match the style of the file being edited. Game files follow pret style
