@@ -68,7 +68,7 @@ Rules for this log:
   Hand-ported: AI switch with no switch-in (#11087; our older search loop
   left index firstId-1, 255 as u8, now PARTY_SIZE), multi-level wrong moves
   (#10614), Pokedex FREE_AND_SET_NULL (#10984).
-- **Not taken:** #10313-era big sprite change `cf05b67c23` (needs
+- **Not taken:** the big CreateSpriteUnchecked change `cf05b67c23` (needs
   `fatal_assertf`), `153e2b2e24` box icon tags (overlaps aabrole's PORTABLE
   `GetMonIconListKey` fix), and battle fixes that conflict with upstream's
   refactors (U-turn/Roar #11042, Future Sight, Defog #11088, Orbs #10974,
