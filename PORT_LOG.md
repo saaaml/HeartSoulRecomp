@@ -53,14 +53,25 @@ Rules for this log:
 - **README** rewritten for the fork and 0.4.10 (pushed with the release so
   its download link is not broken before then).
 
+- **Signed 0.4.10 installed over 0.4.9** with `adb install -r`, no
+  uninstall: the new key works end to end. Save unchanged (SHA-1
+  `05d4bd96...`, backup `port/out/airx-save-backup-2026-12-21-v0.4.9-release.sav`).
+- **Released v0.4.10** (Latest, the fork's first release) with `gh` (now
+  installed and signed in as sam-ling): tag `v0.4.10` on `68a28d61f5`, asset
+  `HeartSoulRecomp-0.4.10.apk`, SHA-256 `e40fd1de...0733c18`; the README's
+  download link fetched and hashed the same.
+- **Open question:** the Lance crash ran `BattleScript_SubstituteFade` (script
+  pointer in the crash registers), but neither Lance's teams nor the owner's
+  know Substitute, Shed Tail or Baton Pass. Either a move list surprised us
+  or the substitute volatile was set wrongly. On 0.4.10 the fade shows
+  "...'s substitute faded!" instead of crashing; the owner will note whose.
+
 ### Next
 
-1. The owner runs the workflow (signed 0.4.10), installs it over 0.4.9 (no
-   uninstall from now on), plays a battle with a Substitute if possible.
-2. Release v0.4.10 on the website: asset `HeartSoulRecomp-0.4.10.apk`, notes
-   in `port/out/release-0.4.10/release-notes.md`. Then push the README and
-   this log.
-3. Older items: message box frames after a call; BAG scrolling.
+1. The owner fights Lance on 0.4.10 and reports any "substitute faded"
+   message (whose, after which move). If no one had a Substitute, look for
+   what sets `volatiles.substitute`.
+2. Older items: message box frames after a call; BAG scrolling.
 
 ---
 
