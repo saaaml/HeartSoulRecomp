@@ -299,6 +299,29 @@ struct Backup
     u8 vram[32 * 20 * sizeof(u16) + TILE_SIZE_4BPP + 4 * sizeof(sGlyphs1BPP)];
 };
 
+#ifdef PORTABLE
+#include "mini_printf.h"
+
+void Platform_Log(const char *message);
+
+// Natively a failed assertf is logged and the caller's recovery code runs
+// (see _ASSERTF_HANDLE in assertf.h). mini_vsnprintf handles %S, the
+// game-encoded strings some messages print.
+void AssertfLog(const char *fmt, ...)
+{
+    char line[256];
+    char tagged[272];
+    va_list va;
+
+    va_start(va, fmt);
+    mini_vsnprintf(line, sizeof(line), fmt, va);
+    va_end(va);
+    line[sizeof(line) - 1] = '\0';
+    snprintf(tagged, sizeof(tagged), "[assert] %s", line);
+    Platform_Log(tagged);
+}
+#endif
+
 /* Blue Screen of Death style screen that displays the error message and
  * hijacks the main loop until the start button is pressed. */
 void AssertfCrashScreen(const void *return1, const char *fmt, ...)

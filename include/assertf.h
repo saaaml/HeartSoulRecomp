@@ -72,10 +72,18 @@
 #elif TESTING
 #include "test_result.h"
 #define _ASSERTF_HANDLE(fmt, ...) Test_ExitWithResult(TEST_RESULT_INVALID, 0, fmt, __VA_ARGS__)
+#elif defined(PORTABLE)
+// The crash screen waits for START by spinning on REG_VCOUNT and
+// REG_KEYINPUT with interrupts off; natively nothing updates them, so it
+// would hang the game. Log the failure (logcat on Android) and recover.
+#define _ASSERTF_HANDLE(fmt, ...) AssertfLog(fmt, __VA_ARGS__)
 #else
 #define _ASSERTF_HANDLE(fmt, ...) AssertfCrashScreen(__builtin_return_address(0), fmt, __VA_ARGS__)
 #endif
 
 void AssertfCrashScreen(const void *return0, const char *fmt, ...);
+#ifdef PORTABLE
+void AssertfLog(const char *fmt, ...);
+#endif
 
 #endif
