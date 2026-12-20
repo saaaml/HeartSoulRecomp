@@ -2023,7 +2023,14 @@ static void EnterPokeStorage(u8 boxOption)
 {
     ResetTasks();
     sCurrentBoxOption = boxOption;
+#ifdef PORTABLE
+    // UB: fields such as displayMonPalette are read before they are set (the
+    // display mon sprite is created before any mon is shown). The GBA read
+    // whatever the heap held; natively a leftover pointer crashes.
+    sStorage = AllocZeroed(sizeof(*sStorage));
+#else
     sStorage = Alloc(sizeof(*sStorage));
+#endif
     if (sStorage == NULL)
     {
         if (boxOption == OPTION_SELECT_MON)
@@ -2046,7 +2053,11 @@ static void EnterPokeStorage(u8 boxOption)
 static void CB2_ReturnToPokeStorage(void)
 {
     ResetTasks();
+#ifdef PORTABLE
+    sStorage = AllocZeroed(sizeof(*sStorage)); // UB: see EnterPokeStorage
+#else
     sStorage = Alloc(sizeof(*sStorage));
+#endif
     if (sStorage == NULL)
     {
         if (sStorage->boxOption == OPTION_SELECT_MON)
