@@ -50,9 +50,26 @@ Rules for this log:
 - zsh note for the clang syntax-check pipeline: unquoted `$FLAGS` does not
   split into words in zsh; use `${=FLAGS}`.
 
+- **Signing key made** (owner asked to release 0.4.9; signing first so
+  updates install over each other). JDK from Homebrew
+  (`/opt/homebrew/opt/openjdk/bin/keytool`). `android/keystore/hns.jks`,
+  PKCS12, alias `hns`, RSA 4096, `CN=HeartSoulRecomp`, valid to 2126,
+  certificate SHA-256 `77:CE:52:AD:D3:E6:DA:5C:...:1E:83:DE:65`. The random
+  password is in `android/keystore/password.txt` (store and key share it,
+  as PKCS12 requires); `android/keystore/hns.jks.base64.txt` and
+  `android/keystore.properties` are made from it. All git-ignored, never
+  printed in the session. The owner added the secrets `HNS_KEYSTORE_BASE64`,
+  `HNS_KEYSTORE_PASSWORD` and `HNS_KEY_PASSWORD`, and was asked to back up
+  the key and password off this Mac.
+- The old release key (0.1.x to 0.4.0) is lost, so players on 0.4.0 must
+  uninstall once to move to the new key, and 0.4.0 has no EXPORT SAVE.
+
 ### Next
 
-1. The signing key (see earlier entries).
+1. The owner runs the workflow: a signed `app-release.apk`. Migrate the
+   Mangmi's save one last time, the owner plays it, then release 0.4.9 with
+   notes warning 0.4.0 players that the uninstall erases their save.
+   Publishing needs `gh` (not installed) or the GitHub website.
 2. Older items: message box frames after a call; BAG scrolling.
 
 ---
