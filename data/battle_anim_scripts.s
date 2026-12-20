@@ -21159,6 +21159,8 @@ MatchaGotchaDoubleProjectile:
 @@@@@@@@@@@@@@@@@@@@@@@ GEN 1-3 @@@@@@@@@@@@@@@@@@@@@@@
 gBattleAnimMove_None::
 gBattleAnimMove_MirrorMove::
+	end
+	
 gBattleAnimMove_Pound::
 	loadspritegfx ANIM_TAG_IMPACT
 	monbg ANIM_TARGET
