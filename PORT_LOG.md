@@ -42,15 +42,18 @@ Rules for this log:
   `Debug_GenerateListTrainerMenu` (`src/debug.c`), the debug menu's Trainers
   page. Not fixed: debug tool, and that page was on the avoid list.
 - Version 0.4.9 (`versionCode` 14).
+- **Verified on a device (2026-12-21):** on the Mangmi Air X the owner used
+  the PC boxes with no crash. Save carried over from 0.4.8 over Wireless
+  debugging (SHA-1 `0c7cf2a8...` before and after; backup
+  `port/out/airx-save-backup-2026-12-21-v0.4.8.sav`, the 5 automatic backups
+  in `port/out/airx-backups-2026-12-21-v0.4.8/`).
 - zsh note for the clang syntax-check pipeline: unquoted `$FLAGS` does not
   split into words in zsh; use `${=FLAGS}`.
 
 ### Next
 
-1. The owner runs the Android workflow, updates with EXPORT/IMPORT, and
-   opens and uses the PC boxes several times, including after other menus.
-2. The signing key (see earlier entries).
-3. Older items: message box frames after a call; BAG scrolling.
+1. The signing key (see earlier entries).
+2. Older items: message box frames after a call; BAG scrolling.
 
 ---
 
