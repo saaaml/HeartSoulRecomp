@@ -46,12 +46,40 @@ Rules for this log:
   (`7b7a66dc13`): six optional animation sprites use
   `CreateSpriteUnchecked`, so running out of sprites no longer asserts. Its
   added monbg assert left out. CLAUDE.md now allows upstream fixes unwrapped.
+- **Patch-release survey (1.16.1-1.16.4, 1.17.1-1.17.3)**, owner's request:
+  332 non-merge commits (fetched tags `expansion/1.16.0`..`1.17.3`). 26
+  tests/docs only, ~150 for features HnS doesn't use (Dynamax, Z, Tera, no
+  Mega Stones held, multi battles, Frontier, FRLG, link, Gen 7-9 mons), 4
+  already in HnS (Twister anim end, stairs bounds check, multi-level learn in
+  the party menu, berry pocket toss). Dead end: `git apply --check -3`
+  reports success for patches that do conflict; a sequential apply on a
+  throwaway worktree gave the real list. Also: "applies cleanly" is not
+  "compiles": PR #10589 needed `TryLoadPal` (newer anim graphics loading),
+  caught by checking every identifier on added lines exists elsewhere in
+  our tree. Full table: `port/out/expansion-1.16-1.17-patch-survey.tsv`.
+- **Taken, one commit each naming the upstream commit:** AI self-target in
+  doubles (#10139), AI move data reset between switch-in calcs (#10412),
+  Gust palette cycling (#10345), sprite fills (#10349, #10392), buffer
+  overrun in ReformatItemDescription (#10301), follower spin crash
+  (#10551), font pointers on save reload, BlendPalette bounds guard only
+  (#10589), form change level-up moves (#10612), RAPID_H_HOPS freeze with a
+  shiny wild mon (#10397), None/Mirror Move anim fallthrough (#10807),
+  relearner fanfare (#10818), player object `kind` uninitialized (#10850).
+  Hand-ported: AI switch with no switch-in (#11087; our older search loop
+  left index firstId-1, 255 as u8, now PARTY_SIZE), multi-level wrong moves
+  (#10614), Pokedex FREE_AND_SET_NULL (#10984).
+- **Not taken:** #10313-era big sprite change `cf05b67c23` (needs
+  `fatal_assertf`), `153e2b2e24` box icon tags (overlaps aabrole's PORTABLE
+  `GetMonIconListKey` fix), and battle fixes that conflict with upstream's
+  refactors (U-turn/Roar #11042, Future Sight, Defog #11088, Orbs #10974,
+  XP #10536...). Port one only if the owner hits that bug.
 - Version 0.4.11 (`versionCode` 16). Not compiled locally.
 
 ### Next
 
 1. The owner runs the workflow and installs 0.4.11 over 0.4.10 (no
-   uninstall). After play, `adb logcat -s SDL/APP | grep assert` shows any
+   uninstall). If the build fails, the upstream picks are separate commits:
+   revert the one named in the error. After play, `adb logcat -s SDL/APP | grep assert` shows any
    assert that would have hung before.
 2. The Lance Substitute question (previous entry).
 3. Older items: message box frames after a call; BAG scrolling.
