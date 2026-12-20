@@ -1,8 +1,10 @@
 # HeartSoulRecomp
 
 Native Android port of Pokémon Heart & Soul (pokehns-expansion) with
-widescreen and dual-screen support. Primary device: AYN Thor. Secondary:
-Anbernic RG DS.
+widescreen and dual-screen support. This is sam-ling's fork
+(github.com/sam-ling/HeartSoulRecomp) of aabrole's port, which was made for
+the AYN Thor (dual screen) and Anbernic RG DS. The fork's owner plays on a
+Mangmi Air X (one screen, adb model `AIR_X`).
 
 ## Start here
 
@@ -18,14 +20,16 @@ Anbernic RG DS.
 - Never commit a ROM, a save, a built APK or binary, or the signing key
   (`android/keystore/`, `android/keystore.properties`).
 - APKs are published only as GitHub release assets, and only after the
-  owner has played that exact build on the Thor. The owner decides when a
+  owner has played that exact build on their device. The owner decides when a
   release is published and which one is Latest. (Decided 2026-10-03: public
   repo and public APK releases.)
-- Commits use the owner's GitHub noreply address
-  (8591368+aabrole@users.noreply.github.com), not a personal email.
+- Commits use the fork owner's identity: Sam Ling
+  <24444755+sam-ling@users.noreply.github.com>, set in this repo's git
+  config; never a personal email. Commits up to v0.4.0 (`4b6e386e8f`) are
+  aabrole's and keep their name; everything after is the fork's.
 - Changes to shared game code (`src/`, `include/`, `data/`, `asm/`, `sound/`)
   go behind `#ifdef PORTABLE` so the GBA ROM still builds unchanged.
 - Test on the device before calling anything working. Do not send blind
-  input to the Thor over adb. The owner plays and reports.
+  input to the device over adb. The owner plays and reports.
 - Match the style of the file being edited. Game files follow pret style
   (Allman braces, 4 spaces, `gGlobal`, `sStatic`, PascalCase functions).
