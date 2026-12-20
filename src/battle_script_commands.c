@@ -5080,6 +5080,17 @@ static void Cmd_endselectionscript(void)
 
 static void PlayAnimation(enum BattlerId battler, u8 animId, const u16 *argPtr, const u8 *nextInstr)
 {
+#ifdef PORTABLE
+    // UB: scripts leave out the argument for most animations, so the
+    // playanimation macro passes NULL (BattleScript_SubstituteFade when a
+    // Substitute breaks, Cmd_waitanimation for HP form changes), and every
+    // branch below reads *argPtr. The GBA read the BIOS at address 0;
+    // natively it is a NULL dereference. (SAFE_BtlController_EmitBattleAnimation
+    // below did this before upstream moved the code here; it is unused now.)
+    static const u16 sNoAnimArg = 0;
+    if (argPtr == NULL)
+        argPtr = &sNoAnimArg;
+#endif
     if (B_TERRAIN_BG_CHANGE == FALSE && animId == B_ANIM_RESTORE_BG)
     {
         // workaround for .if not working
