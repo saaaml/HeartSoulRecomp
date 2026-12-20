@@ -2,37 +2,55 @@
 
 # HeartSoulRecomp
 
-Pokémon Heart & Soul running natively on Android, built for dual-screen handhelds like the AYN Thor. There is no emulator: the game is compiled from Heart & Soul's source code into an Android app, with a 16:9 widescreen top screen and a touch companion screen on the bottom.
+Pokémon Heart & Soul running natively on Android. There is no emulator: the game is compiled from Heart & Soul's source code into an Android app, with a 16:9 widescreen picture and a touch companion screen, on a second screen or as a pop-up on handhelds with one screen.
+
+This is sam-ling's fork of [aabrole's HeartSoulRecomp](https://github.com/aabrole/HeartSoulRecomp), which was built for dual-screen handhelds like the AYN Thor. The fork adds support for single-screen handhelds, save backups with export and import, live settings, crash fixes and a permanent signing key. See [What's new since 0.4.0](#whats-new-since-040).
 
 This is a fan project. It is not affiliated with or endorsed by Nintendo, Game Freak, The Pokémon Company or the Heart & Soul team.
 
-**Status: test build 0.4.0.** It has been played on an AYN Thor from a new game through the first battles on Route 29, including saving and loading, and 0.3.0 has run on an Anbernic RG DS. Expect bugs.
+**Status: test build 0.4.10.** This fork is played on a Mangmi Air X (one screen) into Goldenrod City, including trades, the PC boxes, phone calls, saving and loading. aabrole's 0.4.0 was played on an AYN Thor and 0.3.0 ran on an Anbernic RG DS; this fork's changes have not been tried on a dual-screen device yet. Expect bugs.
 
 ## Download and install
 
-**[Download HeartSoulRecomp-0.4.0.apk](https://github.com/aabrole/HeartSoulRecomp/releases/download/v0.4.0/HeartSoulRecomp-0.4.0.apk)** (96 MB). Every version and its notes are on the [Releases](https://github.com/aabrole/HeartSoulRecomp/releases) page.
+**[Download HeartSoulRecomp-0.4.10.apk](https://github.com/sam-ling/HeartSoulRecomp/releases/download/v0.4.10/HeartSoulRecomp-0.4.10.apk)** (96 MB). Every version and its notes are on the [Releases](https://github.com/sam-ling/HeartSoulRecomp/releases) page.
 
 1. Download the APK on your device, or copy it over from a computer.
 2. Open it and allow installing from unknown sources when Android asks.
 3. Launch **Heart & Soul**.
 
-**Updating:** install the new APK over the old one. Your save is kept. Do not uninstall first, because uninstalling deletes the save. If you have to (Android refuses an APK signed with a different key), EXPORT SAVE first and IMPORT SAVE after. The title screen shows which version you are running, after Heart & Soul's own: `v2.0.6 RECOMP 0.4.0`.
+**Updating from 0.4.10 or later:** install the new APK over the old one. Your save is kept. Do not uninstall first, because uninstalling deletes the save. The title screen shows which version you are running, after Heart & Soul's own: `v2.0.6 RECOMP 0.4.10`.
+
+**Coming from an older version** (aabrole's 0.4.0 or earlier, or a test build): 0.4.10 is signed with a new key, so Android will not install it over those, and you must uninstall first. **Uninstalling deletes your save**, and versions before 0.4.7 have no EXPORT SAVE, so copy it off first:
+
+1. Copy `Android/data/com.heartsoul.recomp/files/pokeemerald.sav` to Downloads. On Android 11 and later most file managers cannot reach `Android/data`; from a computer, `adb pull /sdcard/Android/data/com.heartsoul.recomp/files/pokeemerald.sav` works.
+2. Uninstall the old version and install 0.4.10.
+3. Open it once, choose **IMPORT SAVE** on the start screen, then **Choose a file…** and pick your copy.
 
 Requirements: Android 8 or newer on an ARM device. The APK contains both a 64-bit (`arm64-v8a`) and a 32-bit (`armeabi-v7a`) build, and Android picks the right one, so it also installs on 64-bit-only systems such as some custom handheld firmware.
+
+## What's new since 0.4.0
+
+- **Single-screen handhelds** (0.4.3 to 0.4.5). On a device with one screen, such as the Mangmi Air X, the bottom screen opens as a pop-up over the game with **L2**, in a FIT or FULL size, and works with the controller as well as touch. See [The bottom screen](#the-bottom-screen).
+- **Save backups, EXPORT SAVE and IMPORT SAVE** (0.4.7). Each save is written safely (a crash mid-save keeps the old save whole) and the last 5 are kept as backups. See [Saves](#saves).
+- **OPTION tab** (0.4.8): change scaling, fast forward and the pop-up size mid-game.
+- **Permanent signing key** (0.4.10): later updates install over 0.4.10 and keep your save.
+- **Crash fixes:** learning a move by forgetting one (0.4.1), trades with NPCs (0.4.2), opening a PC box (0.4.9), a Substitute breaking in battle (0.4.10), and the map turning to garbage during a phone call in widescreen (0.4.6). Most were memory bugs the GBA put up with and a native build does not.
+- **APKs are built on GitHub Actions** (0.4.1), so no local Android toolchain is needed.
 
 ## Features
 
 - **Native speed.** The game runs as Android code, not inside an emulator.
-- **Start screen.** Before the game starts, choose the picture, the scaling and whether to use the bottom screen. A preview shows how the picture will sit on your screen. Press A to play with your last choices.
+- **Start screen.** Before the game starts, choose the picture, the scaling and whether to use the bottom screen. A preview shows how the picture will sit on your screen. Press A to play with your last choices. EXPORT SAVE and IMPORT SAVE sit either side of START GAME.
 - **Widescreen and zoomed out.** Widescreen (288×160) shows more of the map to the left and right. Zoomed out (288×216, 4:3) also adds rows above and below, so a 4:3 screen like the Anbernic RG DS's is filled with more of the map instead of black bars. Original (240×160) is the GBA picture. Widescreen is the default on 16:9 screens, zoomed out on 4:3 screens.
 - **Scaling.** Fit (as big as fits), pixel perfect (whole-number zoom, every pixel the same size) or stretch (fills the screen, changes the shape).
-- **Bottom screen companion.** On a device with a second screen, a companion that reads the game as you play, drawn in the game's own font and icons. See below.
-- **Fast forward.** The right trigger (R2) fast-forwards. On the start screen pick HOLD (while held), TOGGLE (one pull on, the next off) or SMART (toggle, but menus run at normal speed so the cursor does not race).
+- **Bottom screen companion.** A companion that reads the game as you play, drawn in the game's own font and icons: on a second screen, or as a pop-up on one screen. See below.
+- **Fast forward.** The right trigger (R2) fast-forwards. Pick HOLD (while held), TOGGLE (one pull on, the next off) or SMART (toggle, but menus run at normal speed so the cursor does not race).
 - **Controller support.** Built-in controls and gamepads work. The button labelled A is A.
+- **Save backups** and **export and import** of saves.
 
 ## The bottom screen
 
-A status line (name, place, money, badges, play time, fast forward) and seven tabs:
+A status line (name, place, money, badges, play time, fast forward) and eight tabs:
 
 - **PARTY:** your team with icons, HP, status and moves. Touch one for its summary: types, ability, nature, stats with IVs and EVs, EXP to the next level, moves with power and accuracy, and its type weaknesses and resistances.
 - **BATTLE:** opens by itself when a battle starts. The foe's types, a ball for each of a trainer's Pokémon, your moves marked SUPER, RESISTED or NO EFFECT, a BEST tag on the strongest move and on a party member worth switching to, the trainer's whole team under FOE, and touch buttons for moves, Bag, Pokémon and Run.
@@ -41,10 +59,11 @@ A status line (name, place, money, badges, play time, fast forward) and seven ta
 - **DEX:** your Pokédex with seen and caught marks. Each entry has the Pokémon's picture, Pokédex text, base stats, abilities, evolutions, the moves it learns and where to find it.
 - **GUIDE:** HERE lists the wild Pokémon on your route (grass, surfing, Rock Smash, each rod) with levels and odds; ones you have not seen stay hidden until touched. NEXT BOSS names your next gym leader or League opponent, with their team behind a button so nothing is spoiled by accident.
 - **CARD:** your trainer card, with all sixteen badges.
+- **OPTION:** scaling, fast forward and (on the pop-up) its size, changed at once and kept for the next start.
 
 Everything comes straight from the game's own data, so it is exact for Heart & Soul, including the gym leaders whose teams depend on the order you beat them. On handhelds whose second screen runs its own launcher, such as the RG DS, the bottom screen opens over that launcher and the controller stays on the game.
 
-On a handheld with one screen, such as the Mangmi Air X, the bottom screen is a pop-up over the game. Pull **L2** (or click the left stick) to open it and use the touchscreen for the tabs. **L2**, **B** or a touch outside the panel closes it. The game keeps running underneath, and the controller does not reach it while the pop-up is open. On the start screen, BOTTOM SCREEN then reads **FIT** (the bottom screen's own shape at full height, the default), **FULL** (the whole screen) or **OFF**. The **OPTION** tab, on the pop-up and on a second screen, changes scaling, fast forward and the pop-up's size mid-game, and keeps them for the next start.
+On a handheld with one screen, such as the Mangmi Air X, the bottom screen is a pop-up over the game. Pull **L2** (or click the left stick) to open it and use the touchscreen for the tabs. **L2**, **B** or a touch outside the panel closes it. The game keeps running underneath, and the controller does not reach it while the pop-up is open. With the controller, **L1** and **R1** change tabs, the D-pad moves a cursor over the buttons and **A** presses one. On the start screen, BOTTOM SCREEN then reads **FIT** (the bottom screen's own shape at full height, the default), **FULL** (the whole screen) or **OFF**.
 
 <p align="center">
 <img src="port/screenshots/bottom-party.png" width="32%" alt="PARTY tab">
@@ -60,7 +79,7 @@ On a handheld with one screen, such as the Mangmi Air X, the bottom screen is a 
 <img src="port/screenshots/bottom-card.png" width="32%" alt="Trainer card">
 </p>
 
-Screenshots from the Thor's 1240×1080 bottom screen. The party, summary and battle shots use a sample team.
+Screenshots from the Thor's 1240×1080 bottom screen (0.4.0, before the OPTION tab). The party, summary and battle shots use a sample team.
 
 ## Saves
 
@@ -68,9 +87,10 @@ Your save is `Android/data/com.heartsoul.recomp/files/pokeemerald.sav` on the de
 
 ## Known issues
 
-- Only the start of the game has been tested. Other areas may crash.
+- The game has been played into Goldenrod City. Later areas may still crash. If one does, note what you were doing and report it.
 - Very occasionally Android has closed the app while drawing the screen. Save often.
-- On an RG DS running 0.3.0 the bottom screen stayed on the launcher. If it still does with 0.4.0, please report it with the output of `adb logcat -s HeartSoul`.
+- On an RG DS running 0.3.0 the bottom screen stayed on the launcher. It has not been tested there since; if it still does, please report it with the output of `adb logcat -s HeartSoul`.
+- Holding R and pressing START in the field opens Heart & Soul's developer debug menu. It can change or break your save, and some pages crash (Trainers). Export your save before using it.
 - The bottom screen's matchups and BEST tags go by types, power and stats only; abilities, items and weather are not counted.
 - In widescreen and zoomed out, a few screens (title, menus, bag, party) keep their GBA size with black bars around them, and in zoomed out battles have bars above and below, as designed.
 - Zoomed out: weather such as rain does not reach the extra rows, and very tall objects can appear at the top edge all at once.
@@ -81,7 +101,9 @@ Report problems on the [Issues](../../issues) page with your device model and wh
 
 ## Building
 
-See [`PORT_PLAN.md`](PORT_PLAN.md) and the newest entry in [`PORT_LOG.md`](PORT_LOG.md). In short: Docker builds the game data, then `port/build-apk.sh --data` builds the APK with the Android NDK.
+The APK is built by the **Android APK** workflow in GitHub Actions (`.github/workflows/android.yml`), run by hand from the Actions tab of a fork; it needs no local toolchain. With the repository secrets `HNS_KEYSTORE_BASE64`, `HNS_KEYSTORE_PASSWORD` and `HNS_KEY_PASSWORD` (key alias `hns`) it builds a signed release APK; without them, a debug APK with a throwaway key that has to be installed fresh each time.
+
+To build locally, see [`PORT_PLAN.md`](PORT_PLAN.md) and the newest entry in [`PORT_LOG.md`](PORT_LOG.md): Docker builds the game data, then `port/build-apk.sh --data` builds the APK with the Android NDK.
 
 ## Credits
 
@@ -94,7 +116,7 @@ See [`PORT_PLAN.md`](PORT_PLAN.md) and the newest entry in [`PORT_LOG.md`](PORT_
 - **[fuddlesworth/pokeemerald-native](https://github.com/fuddlesworth/pokeemerald-native)**: reference for the native port.
 - **[SDL](https://www.libsdl.org/)**.
 
-Port by Aman (u/BrownCountdown), developed with the help of Claude Code.
+Port by Aman (u/BrownCountdown). Fork with single-screen support and fixes since 0.4.0 by sam-ling. Both developed with the help of Claude Code.
 
 ---
 
