@@ -13,6 +13,51 @@ Rules for this log:
 
 ---
 
+## 2026-12-21: asserts no longer hang; upstream 1.15.2 survey (0.4.11)
+
+### Done
+
+- **Hoenn PR looked at and skipped** (pokehns-expansion PR #40, "Hoenn &
+  Seek"): early, unreviewed, 1,221 commits, and it changes the save format
+  on purpose (new sector signature, packed 18-box PC), so existing saves
+  load as empty. Our backups, IMPORT check and MAP/GUIDE tabs would also need
+  changes.
+- **Upstream survey:** expansion is at 1.18.0; our code says 1.15.2-dev.
+  Added remote `rhh` and fetched tags `expansion/1.15.1` and `1.15.2` only.
+  Merge base with 1.15.2 is `3efb836f72` (2026-04-29): of 1.15.2's changes
+  only 9 are missing. Taken: PR #9855's electric animation part (see below).
+  Skipped: INCGFX build migration, compressor tool, `-O0`, Innards Out/Core
+  Enforcer and Ruin abilities (no Pyukumuku, Zygarde or Ruinous legends in
+  HnS), follower vs Trainer Hill (no Trainer Hill), FRLG Safari healthbox
+  (HnS had already fixed the Safari `#ifdef IS_FRLG`). Expansion master still
+  has both native bugs fixed this session (storage `Alloc`, `PlayAnimation`
+  argPtr), as expected for a GBA project. Later patch releases (1.16.1 to
+  1.17.3, ~260 fixes) not surveyed; the owner asked only for what's needed.
+- **Asserts** (`include/assertf.h`, `src/assertf.c`, PORTABLE): the build has
+  no `RELEASE`, so a failed `assertf`/`errorf` called `AssertfCrashScreen`,
+  whose START wait spins on `REG_VCOUNT`/`REG_KEYINPUT` with interrupts off;
+  natively nothing updates them, so it would hang for good (from reading the
+  code; not seen on a device). Now `AssertfLog` logs `[assert] ...` via
+  `mini_vsnprintf` (handles `%S`) and `Platform_Log`, and recovery code runs.
+  Not defining `RELEASE` keeps debug prints in logcat and leaves
+  `I_SHOW_NO_ID_TRAINER` (the only `DISABLED_ON_RELEASE` setting) as is; the
+  debug menus are hard-set TRUE either way.
+- **Upstream fix:** `src/battle_anim_electric.c` from expansion PR #9855
+  (`7b7a66dc13`): six optional animation sprites use
+  `CreateSpriteUnchecked`, so running out of sprites no longer asserts. Its
+  added monbg assert left out. CLAUDE.md now allows upstream fixes unwrapped.
+- Version 0.4.11 (`versionCode` 16). Not compiled locally.
+
+### Next
+
+1. The owner runs the workflow and installs 0.4.11 over 0.4.10 (no
+   uninstall). After play, `adb logcat -s SDL/APP | grep assert` shows any
+   assert that would have hung before.
+2. The Lance Substitute question (previous entry).
+3. Older items: message box frames after a call; BAG scrolling.
+
+---
+
 ## 2026-12-21: battle crash when a Substitute breaks; fork identity (0.4.10)
 
 ### Done
