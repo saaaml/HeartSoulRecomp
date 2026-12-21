@@ -95,12 +95,15 @@ Rules for this log:
   crashed where the word read happened not to be a valid pointer. No
   `[assert]` lines in the log from 0.4.11 play so far.
 
+- **Verified on the device (0.4.12, run 50699562028, installed with
+  `adb install -r`):** the owner beat Lance and the Hall of Fame sequence
+  ran and saved (save SHA-1 changed `745a4e6f...` -> `987939ff...`). No new
+  entries in `adb logcat -b crash`, no `[assert]` lines.
+
 ### Next
 
-1. The owner runs the workflow, installs 0.4.12 and replays the Champion
-   fight to the Hall of Fame (save before Lance). Then check
-   `adb logcat -b crash` and `adb logcat -d | grep "\[assert\]"`. Release
-   when the owner says so.
+1. Release v0.4.12 when the owner says so (README still says 0.4.10: update
+   version, download link and "What's new").
 2. Older items: message box frames after a call; BAG scrolling.
 
 ---
