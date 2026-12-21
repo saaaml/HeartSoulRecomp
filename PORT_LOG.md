@@ -100,10 +100,26 @@ Rules for this log:
   ran and saved (save SHA-1 changed `745a4e6f...` -> `987939ff...`). No new
   entries in `adb logcat -b crash`, no `[assert]` lines.
 
+- **App closed after the credits (0.4.13):** not a crash. Logcat: game at
+  60 fps to the end, then "Process ... exited cleanly (0)". The credits end
+  with `SoftReset(RESET_ALL)` (`src/credits_hns.c`), and the port's
+  SoftReset was `exit(0)`; A+B+START+SELECT did the same. The Hall of Fame
+  save was already written, so nothing was lost. Fix: on Android, SoftReset
+  calls `HeartSoulActivity.restartGame()` over JNI (first native-to-Java
+  call in the port), which starts `RestartActivity` in its own `:restart`
+  process; that kills the old pid if still there, starts HeartSoulActivity
+  with NEW_TASK|CLEAR_TASK, and exits (ProcessPhoenix pattern). An
+  in-process reset was rejected: a GBA reset clears all of RAM, and
+  natively the game's globals (.data with initial values, .bss) cannot all
+  be put back. The release of 0.4.12 was stopped before anything was
+  published.
+
 ### Next
 
-1. Release v0.4.12 when the owner says so (README still says 0.4.10: update
-   version, download link and "What's new").
+1. The owner runs the workflow, installs 0.4.13 and checks: the credits
+   (watch them again from a save, or skip) end on the copyright/title
+   screen, and A+B+START+SELECT in the field restarts the game. Then
+   release (README still says 0.4.10).
 2. Older items: message box frames after a call; BAG scrolling.
 
 ---
