@@ -75,14 +75,23 @@ Rules for this log:
   XP #10536...). Port one only if the owner hits that bug.
 - Version 0.4.11 (`versionCode` 16). Not compiled locally.
 
+- **Build:** run 50696351819 first failed installing the NDK on the runner
+  ("Error reading Zip content", nothing compiled); `gh run rerun --failed`
+  passed, so all 17 picks compile. Signed 0.4.11 installed over 0.4.10 with
+  `adb install -r` (save SHA-1 `05d4bd96...` unchanged; backup
+  `port/out/airx-save-backup-2026-12-21-v0.4.10.sav`).
+- **Substitute question closed:** on 0.4.11 the owner saw "The opposing
+  VILEPLUME's substitute faded!" (screencap) where 0.4.9 crashed. It is
+  Karen's Vileplume (`TRAINER_KAREN_1_HNS`, Lv53, knows Substitute), not
+  Lance's: a real Substitute, so no corrupted volatiles. The 0.4.10 fix is
+  verified on the device.
+
 ### Next
 
-1. The owner runs the workflow and installs 0.4.11 over 0.4.10 (no
-   uninstall). If the build fails, the upstream picks are separate commits:
-   revert the one named in the error. After play, `adb logcat -s SDL/APP | grep assert` shows any
-   assert that would have hung before.
-2. The Lance Substitute question (previous entry).
-3. Older items: message box frames after a call; BAG scrolling.
+1. The owner plays 0.4.11; then check `adb logcat -b crash` and
+   `adb logcat -d | grep "\[assert\]"`. Release v0.4.11 with `gh` when the
+   owner says so.
+2. Older items: message box frames after a call; BAG scrolling.
 
 ---
 
