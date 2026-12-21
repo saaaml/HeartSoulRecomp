@@ -513,6 +513,13 @@ static int RunHeadless(unsigned long frameCount)
 
 static unsigned long sAudioUnderruns;
 
+// Frame pacing, counted per loop pass (one pass per screen refresh) for the
+// log: passes locked to the refresh, and passes that ran no game step (a
+// frame shown twice) or more than one (a frame skipped) at normal speed.
+static unsigned long sPassesLocked;
+static unsigned long sPassesNoStep;
+static unsigned long sPassesExtraSteps;
+
 // Logs frame pacing and audio underruns every 5 seconds, to logcat on Android
 // (tag SDL/APP). Underruns are passes that found the audio queue empty.
 static void ReportPerformance(Uint64 now)
@@ -526,18 +533,50 @@ static void ReportPerformance(Uint64 now)
     {
         sWindowStart = now;
         sUnderrunsAtStart = sAudioUnderruns;
+        sPassesLocked = sPassesNoStep = sPassesExtraSteps = 0;
         return;
     }
     sPasses++;
     seconds = (double)(now - sWindowStart) / (double)SDL_GetPerformanceFrequency();
     if (seconds < 5.0)
         return;
-    SDL_Log("perf: %.1f loop passes/s, %.2f ms each, audio underruns %lu, queued %u samples",
-            sPasses / seconds, seconds * 1000.0 / sPasses, sAudioUnderruns - sUnderrunsAtStart,
-            SDL_GetQueuedAudioSize(1) / 8);
+    SDL_Log("perf: %.1f loop passes/s, %.2f ms each, locked %lu, no step %lu, extra steps %lu, "
+            "audio underruns %lu, queued %u samples",
+            sPasses / seconds, seconds * 1000.0 / sPasses, sPassesLocked, sPassesNoStep, sPassesExtraSteps,
+            sAudioUnderruns - sUnderrunsAtStart, SDL_GetQueuedAudioSize(1) / 8);
     sWindowStart = now;
     sPasses = 0;
     sUnderrunsAtStart = sAudioUnderruns;
+    sPassesLocked = sPassesNoStep = sPassesExtraSteps = 0;
+}
+
+// How far a pass may be from a whole number of game steps to count as
+// exactly that many. Covers the jitter in when vsync returns.
+#define VSYNC_LOCK_TOLERANCE 0.001
+// A pass longer than this is the app coming back from the background (SDL
+// blocks while it is paused), not time to catch up.
+#define MAX_PASS_TIME 0.25
+
+// Each pass waits for the screen's refresh. On a 60 Hz screen a pass is one
+// game step long, give or take vsync jitter; measured exactly, the game's
+// clock and the screen's drift against each other, and now and then a pass
+// runs no step (the frame is shown twice) and the next runs two (one is never
+// shown). So a pass within VSYNC_LOCK_TOLERANCE of 1 to 3 steps runs exactly
+// that many: the game runs one step per refresh, locked to the screen.
+// Returns 0 when the pass does not match (a 90 or 120 Hz screen, no vsync),
+// and the time it measured paces the game instead.
+static int VsyncLockedSteps(double passTime)
+{
+    int steps;
+
+    for (steps = 1; steps <= 3; steps++)
+    {
+        double error = passTime - steps * fixedTimestep;
+
+        if (error < VSYNC_LOCK_TOLERANCE && error > -VSYNC_LOCK_TOLERANCE)
+            return steps;
+    }
+    return 0;
 }
 
 int main(int argc, char **argv)
@@ -697,23 +736,46 @@ int main(int argc, char **argv)
     while (isRunning)
     {
         double deltaTime;
+        double speed;
 
         ProcessEvents();
         ApplyRequestedSettings();
 
         curGameTime = SDL_GetPerformanceCounter();
         deltaTime = (double)((curGameTime - lastGameTime) / (double)SDL_GetPerformanceFrequency());
+        if (deltaTime > MAX_PASS_TIME)
+            deltaTime = fixedTimestep;
         //apply speedup
-        if (!(sFastForwardSmart && timeScale > 1.0 && DualScreen_IsSlowScreen()))
-            deltaTime *= timeScale;
+        speed = timeScale;
+        if (sFastForwardSmart && timeScale > 1.0 && DualScreen_IsSlowScreen())
+            speed = 1.0;
+        deltaTime *= speed;
 
         if (!paused)
         {
-            accumulator += deltaTime;
+            int steps = speed == 1.0 ? VsyncLockedSteps(deltaTime) : 0;
+
+            if (steps > 0)
+            {
+                // Keep half a step in hand, so a pass that misses the
+                // tolerance (a late or early vsync) still runs one step.
+                accumulator = fixedTimestep / 2;
+                sPassesLocked++;
+            }
+            else
+            {
+                accumulator += deltaTime;
+                steps = (int)(accumulator / fixedTimestep);
+                accumulator -= steps * fixedTimestep;
+            }
+            if (speed == 1.0 && steps == 0)
+                sPassesNoStep++;
+            else if (speed == 1.0 && steps > 1)
+                sPassesExtraSteps++;
 
             isGameStepDrawn = false;
 
-            while (accumulator >= fixedTimestep)
+            for (; steps > 0; steps--)
             {
                 //run game logic, draw frame and process DMAs and vblank
                 ENTER_VBLANK(); //you must be in VBlank before running a game tick
@@ -729,8 +791,6 @@ int main(int argc, char **argv)
                     isGameStepDrawn = true;
                 }
                 RunDMAsAndVBlank();
-
-                accumulator -= fixedTimestep;
             }
 
             // Each AudioUpdate mixes one GBA frame of sound (about 701 stereo
