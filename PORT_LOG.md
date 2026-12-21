@@ -146,9 +146,21 @@ Rules for this log:
   step. If stutter remains, try a 2 ms tolerance. No crashes; the restart
   was not tried yet.
 
+- **A+B+START+SELECT crashed (0.4.14):** on 0.4.13 the combo "just kills
+  the app". It was a crash, not the restart failing: SIGSEGV (fault addr
+  0xa) in AgbRFU_SoftReset <- rfu_REQ_stopMode <- MainLoop. The combo stops
+  the wireless adapter before DoSoftReset, and the port never runs InitRFU.
+  Skipped under PORTABLE in `src/main.c`. The credits call SoftReset
+  directly and never had this. The rest of DoSoftReset (m4aSoundVSyncOff,
+  DMA stops, SiiRtcProtect) only touches emulated registers natively.
+  Owner on turbo: "feels smoother and maybe even faster"; turbo's own
+  pacing is unchanged (5 steps per pass), but smart fast-forward's
+  normal-speed moments now get the locked pacing.
+
 ### Next
 
-1. The owner keeps evaluating 0.4.13: normal-speed
+1. The owner tries A+B+START+SELECT on 0.4.14 (should land on the copyright
+   screen), and keeps evaluating normal-speed
    smoothness (walking, scrolling), turbo, leaving and returning to the app,
    and `adb logcat -s SDL/APP | grep perf` (expect `no step 0, extra steps
    0` at normal speed). Also: the credits
