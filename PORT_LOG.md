@@ -157,10 +157,17 @@ Rules for this log:
   pacing is unchanged (5 steps per pass), but smart fast-forward's
   normal-speed moments now get the locked pacing.
 
+- **0.4.14 verified on the device** (run 50706759313, `adb install -r`, save
+  `4cab303c...` unchanged): A+B+START+SELECT restarted the game. Logcat:
+  RestartActivity's `:restart` process started, the game process "exited
+  cleanly (0)", `:restart` exited, a new game process started
+  HeartSoulActivity, all within about 0.2 s. No crash, no `[assert]`.
+
 ### Next
 
-1. The owner tries A+B+START+SELECT on 0.4.14 (should land on the copyright
-   screen), and keeps evaluating normal-speed
+1. Release 0.4.14 when the owner says so (drop the "app closes after the
+   credits" known issue from the README). The owner keeps evaluating
+   normal-speed
    smoothness (walking, scrolling), turbo, leaving and returning to the app,
    and `adb logcat -s SDL/APP | grep perf` (expect `no step 0, extra steps
    0` at normal speed). Also: the credits
