@@ -86,11 +86,21 @@ Rules for this log:
   Lance's: a real Substitute, so no corrupted volatiles. The 0.4.10 fix is
   verified on the device.
 
+- **Crash after beating Lance (0.4.12):** SIGSEGV in VarGet from
+  ScrCmd_warpsilent, x0 = 0xFFFF, as the Champion's room script warps to the
+  Hall of Fame with `warpsilent MAP_..._HALL_OF_FAME_HNS, 0` (formatwarp
+  fills x/y with -1). GetVarPointer indexed gSpecialVars[0x7FFF]. Fixed under
+  PORTABLE in `src/event_data.c`: ids past SPECIAL_VARS_END give NULL, so
+  VarGet returns -1. Every warp given only a warp id did this read; it only
+  crashed where the word read happened not to be a valid pointer. No
+  `[assert]` lines in the log from 0.4.11 play so far.
+
 ### Next
 
-1. The owner plays 0.4.11; then check `adb logcat -b crash` and
-   `adb logcat -d | grep "\[assert\]"`. Release v0.4.11 with `gh` when the
-   owner says so.
+1. The owner runs the workflow, installs 0.4.12 and replays the Champion
+   fight to the Hall of Fame (save before Lance). Then check
+   `adb logcat -b crash` and `adb logcat -d | grep "\[assert\]"`. Release
+   when the owner says so.
 2. Older items: message box frames after a call; BAG scrolling.
 
 ---
