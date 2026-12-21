@@ -1065,12 +1065,17 @@ static void Task_TitleScreenPhase3(u8 taskId)
         BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
         SetMainCallback2(CB2_GoToResetRtcScreen);
     }
+#ifndef PORTABLE
+    // The Berry Program Update sends a program to a Ruby/Sapphire GBA over a
+    // link cable, which a native build has no way to reach. B+SELECT is part
+    // of the soft reset combo, so it opened after a restart.
     else if (JOY_HELD(BERRY_UPDATE_BUTTON_COMBO) == BERRY_UPDATE_BUTTON_COMBO)
     {
         FadeOutBGM(4);
         BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
         SetMainCallback2(CB2_GoToBerryFixScreen);
     }
+#endif
     else
     {
         SetGpuReg(REG_OFFSET_BG2Y_L, 0);
