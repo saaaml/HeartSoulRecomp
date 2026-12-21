@@ -1,10 +1,11 @@
 # HeartSoulRecomp
 
 Native Android port of Pokémon Heart & Soul (pokehns-expansion) with
-widescreen and dual-screen support. This is sam-ling's fork
-(github.com/sam-ling/HeartSoulRecomp) of aabrole's port, which was made for
-the AYN Thor (dual screen) and Anbernic RG DS. The fork's owner plays on a
-Mangmi Air X (one screen, adb model `AIR_X`).
+widescreen and dual-screen support. This is saaaml's fork
+(github.com/saaaml/HeartSoulRecomp; the account was formerly sam-ling) of
+aabrole's port, which was made for the AYN Thor (dual screen) and Anbernic
+RG DS. The fork's owner plays on a Mangmi Air X (one screen, adb model
+`AIR_X`).
 
 ## Start here
 
@@ -24,7 +25,7 @@ Mangmi Air X (one screen, adb model `AIR_X`).
   release is published and which one is Latest. (Decided 2026-10-03: public
   repo and public APK releases.)
 - Commits use the fork owner's identity: Sam Ling
-  <24444755+sam-ling@users.noreply.github.com>, set in this repo's git
+  <24444755+saaaml@users.noreply.github.com>, set in this repo's git
   config; never a personal email. Commits up to v0.4.0 (`4b6e386e8f`) are
   aabrole's and keep their name; everything after is the fork's.
 - Changes to shared game code (`src/`, `include/`, `data/`, `asm/`, `sound/`)

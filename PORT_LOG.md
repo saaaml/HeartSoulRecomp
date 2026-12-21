@@ -188,17 +188,26 @@ Rules for this log:
   `1a831dd3...` unchanged): owner: "just perfect", playing at SPEED 1.5x
   with FAST FORWARD SPEED 5x. No crashes, no `[assert]`.
 
+- **Released v0.4.15**: tag at `28dd57e5b0` (run 50711374685's build
+  commit), Latest. APK SHA-256 `e9aa2a53...`, the same bytes as on the
+  device; notes in `port/out/release-0.4.15/`. README updated (speeds,
+  pacing, reset; the after-credits known issue removed).
+- **GitHub account renamed sam-ling -> saaaml** (noticed in `gh release
+  create` output; the owner confirmed and asked to update everything). The
+  repo is github.com/saaaml/HeartSoulRecomp; the old URLs 301-redirect only
+  until someone takes the name. Updated: origin remote, repo git config
+  email `24444755+saaaml@users.noreply.github.com` (the numeric prefix
+  keeps old commits attributed; history not rewritten), CLAUDE.md,
+  README, the release notes' links. Older entries in this log keep the
+  old name.
+
 ### Next
 
-1. Release 0.4.15 when the owner says so (drop the "app closes after the
-   credits" known issue from the README). The owner keeps evaluating
-   normal-speed
-   smoothness (walking, scrolling), turbo, leaving and returning to the app,
-   and `adb logcat -s SDL/APP | grep perf` (expect `no step 0, extra steps
-   0` at normal speed). Also: the credits
-   (watch them again from a save, or skip) end on the copyright/title
-   screen, and A+B+START+SELECT in the field restarts the game. Then
-   release, and drop the "app closes after the credits" known issue from the README.
+1. Nothing pending: the owner is playing through Kanto on 0.4.15 (SPEED
+   1.5x, FAST FORWARD SPEED 5x). If a crash is reported: `adb logcat -b
+   crash -d`, and `adb logcat -d | grep "\[assert\]"`. Still unseen on the
+   device: the credits ending on the title screen (same SoftReset path as
+   the verified combo).
 2. Older items: message box frames after a call; BAG scrolling.
 
 ---

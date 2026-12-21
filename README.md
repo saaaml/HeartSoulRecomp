@@ -4,7 +4,7 @@
 
 Pokémon Heart & Soul running natively on Android. There is no emulator: the game is compiled from Heart & Soul's source code into an Android app, with a 16:9 widescreen picture and a touch companion screen, on a second screen or as a pop-up on handhelds with one screen.
 
-This is sam-ling's fork of [aabrole's HeartSoulRecomp](https://github.com/aabrole/HeartSoulRecomp), which was built for dual-screen handhelds like the AYN Thor. The fork adds support for single-screen handhelds, save backups with export and import, live settings, crash fixes and a permanent signing key. See [What's new since 0.4.0](#whats-new-since-040).
+This is saaaml's fork of [aabrole's HeartSoulRecomp](https://github.com/aabrole/HeartSoulRecomp), which was built for dual-screen handhelds like the AYN Thor. The fork adds support for single-screen handhelds, save backups with export and import, live settings, crash fixes and a permanent signing key. See [What's new since 0.4.0](#whats-new-since-040).
 
 This is a fan project. It is not affiliated with or endorsed by Nintendo, Game Freak, The Pokémon Company or the Heart & Soul team.
 
@@ -12,7 +12,7 @@ This is a fan project. It is not affiliated with or endorsed by Nintendo, Game F
 
 ## Download and install
 
-**[Download HeartSoulRecomp-0.4.15.apk](https://github.com/sam-ling/HeartSoulRecomp/releases/download/v0.4.15/HeartSoulRecomp-0.4.15.apk)** (96 MB). Every version and its notes are on the [Releases](https://github.com/sam-ling/HeartSoulRecomp/releases) page.
+**[Download HeartSoulRecomp-0.4.15.apk](https://github.com/saaaml/HeartSoulRecomp/releases/download/v0.4.15/HeartSoulRecomp-0.4.15.apk)** (96 MB). Every version and its notes are on the [Releases](https://github.com/saaaml/HeartSoulRecomp/releases) page.
 
 1. Download the APK on your device, or copy it over from a computer.
 2. Open it and allow installing from unknown sources when Android asks.
@@ -121,7 +121,7 @@ To build locally, see [`PORT_PLAN.md`](PORT_PLAN.md) and the newest entry in [`P
 - **[fuddlesworth/pokeemerald-native](https://github.com/fuddlesworth/pokeemerald-native)**: reference for the native port.
 - **[SDL](https://www.libsdl.org/)**.
 
-Port by Aman (u/BrownCountdown). Fork with single-screen support and fixes since 0.4.0 by sam-ling. Both developed with the help of Claude Code.
+Port by Aman (u/BrownCountdown). Fork with single-screen support and fixes since 0.4.0 by saaaml. Both developed with the help of Claude Code.
 
 ---
 
