@@ -114,6 +114,13 @@ Rules for this log:
   be put back. The release of 0.4.12 was stopped before anything was
   published.
 
+- **Released v0.4.12** (owner's choice: the tested build, without the
+  untested restart): tag `v0.4.12` at `190eeacf76` (the build commit of run
+  50699562028), marked Latest. APK SHA-256 `882fbdf0...`, the same bytes as
+  installed on the device; notes in `port/out/release-0.4.12/`. README
+  updated for 0.4.12, with the app closing after the credits as a known
+  issue.
+
 ### Next
 
 1. The owner runs the workflow, installs 0.4.13 and checks: the credits
