@@ -23,6 +23,7 @@
 #endif
 
 #ifdef __ANDROID__
+#include <jni.h>
 #include <SDL.h>
 #else
 #include <SDL2/SDL.h>
@@ -1440,8 +1441,39 @@ void Platform_SetAlarm(u8 *alarmData)
     // TODO
 }
 
+#ifdef __ANDROID__
+// Asks the app to start the game again once this process has exited
+// (HeartSoulActivity.restartGame). If that fails, the game just closes.
+static void RequestRestart(void)
+{
+    JNIEnv *env = (JNIEnv *)SDL_AndroidGetJNIEnv();
+    jclass activityClass;
+    jmethodID restartGame;
+
+    if (env == NULL)
+        return;
+    activityClass = (*env)->FindClass(env, "com/heartsoul/recomp/HeartSoulActivity");
+    if (activityClass != NULL)
+    {
+        restartGame = (*env)->GetStaticMethodID(env, activityClass, "restartGame", "()V");
+        if (restartGame != NULL)
+            (*env)->CallStaticVoidMethod(env, activityClass, restartGame);
+        (*env)->DeleteLocalRef(env, activityClass);
+    }
+    if ((*env)->ExceptionCheck(env))
+        (*env)->ExceptionClear(env);
+}
+#endif
+
 void SoftReset(u32 resetFlags)
 {
+#ifdef __ANDROID__
+    // A GBA reset (after the credits, or A+B+START+SELECT) starts the game
+    // again from the copyright screen. The game's state is spread over
+    // globals that cannot all be put back, so a new process starts instead.
+    SDL_Log("Soft reset: restarting the game");
+    RequestRestart();
+#endif
     puts("Soft Reset called. Exiting.");
     exit(0);
 }

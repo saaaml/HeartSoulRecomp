@@ -153,6 +153,20 @@ public class HeartSoulActivity extends SDLActivity {
         return running;
     }
 
+    /**
+     * Called from native code on the game's thread when the game soft resets
+     * (SoftReset in sdl2.c). The game's process exits once this returns;
+     * RestartActivity starts it again.
+     */
+    public static void restartGame() {
+        try {
+            RestartActivity.start(getContext());
+        } catch (RuntimeException e) {
+            // The game then just closes, as before restarts existed.
+            Log.e(TAG, "could not restart the game", e);
+        }
+    }
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         // Before SDL starts the game, which reads them once.
