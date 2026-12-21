@@ -197,6 +197,14 @@ u16 *GetVarPointer(u16 id)
     else if (id >= TESTING_VARS_START)
         return &sTestVars[id - TESTING_VARS_START];
 #endif // TESTING
+#ifdef PORTABLE
+    // UB: warp commands given only a warp id pass -1 (0xFFFF) as x and y,
+    // and VarGet looked that up past the end of gSpecialVars. The GBA read
+    // harmless garbage; natively the pointer read there can be invalid
+    // (crash warping into the Hall of Fame). VarGet now returns the id.
+    else if (id > SPECIAL_VARS_END)
+        return NULL;
+#endif
     else
         return gSpecialVars[id - SPECIAL_VARS_START];
 }
