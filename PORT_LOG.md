@@ -184,11 +184,13 @@ Rules for this log:
   workflow (no Android SDK here). Check the OPTION tab layout on the
   device: it now has 5 rows in the pop-up.
 
+- **0.4.15 verified on the device** (run 50711374685, `adb install -r`, save
+  `1a831dd3...` unchanged): owner: "just perfect", playing at SPEED 1.5x
+  with FAST FORWARD SPEED 5x. No crashes, no `[assert]`.
+
 ### Next
 
-1. Check 0.4.15 on the device (OPTION tab layout with 5 rows, SPEED and
-   FAST FORWARD SPEED, the ▶▶ indicator at 1.5x/2x normal), then release
-   when the owner says so (drop the "app closes after the
+1. Release 0.4.15 when the owner says so (drop the "app closes after the
    credits" known issue from the README). The owner keeps evaluating
    normal-speed
    smoothness (walking, scrolling), turbo, leaving and returning to the app,
