@@ -8,17 +8,17 @@ This is sam-ling's fork of [aabrole's HeartSoulRecomp](https://github.com/aabrol
 
 This is a fan project. It is not affiliated with or endorsed by Nintendo, Game Freak, The Pokémon Company or the Heart & Soul team.
 
-**Status: test build 0.4.12.** This fork has been played on a Mangmi Air X (one screen) through the Elite Four and the Champion to the Hall of Fame and the credits, including trades, the PC boxes, phone calls, saving and loading. aabrole's 0.4.0 was played on an AYN Thor and 0.3.0 ran on an Anbernic RG DS; this fork's changes have not been tried on a dual-screen device yet. Expect bugs.
+**Status: test build 0.4.15.** This fork has been played on a Mangmi Air X (one screen) through the Elite Four and the Champion to the Hall of Fame and the credits, including trades, the PC boxes, phone calls, saving and loading. aabrole's 0.4.0 was played on an AYN Thor and 0.3.0 ran on an Anbernic RG DS; this fork's changes have not been tried on a dual-screen device yet. Expect bugs.
 
 ## Download and install
 
-**[Download HeartSoulRecomp-0.4.12.apk](https://github.com/sam-ling/HeartSoulRecomp/releases/download/v0.4.12/HeartSoulRecomp-0.4.12.apk)** (96 MB). Every version and its notes are on the [Releases](https://github.com/sam-ling/HeartSoulRecomp/releases) page.
+**[Download HeartSoulRecomp-0.4.15.apk](https://github.com/sam-ling/HeartSoulRecomp/releases/download/v0.4.15/HeartSoulRecomp-0.4.15.apk)** (96 MB). Every version and its notes are on the [Releases](https://github.com/sam-ling/HeartSoulRecomp/releases) page.
 
 1. Download the APK on your device, or copy it over from a computer.
 2. Open it and allow installing from unknown sources when Android asks.
 3. Launch **Heart & Soul**.
 
-**Updating from 0.4.10 or later:** install the new APK over the old one. Your save is kept. Do not uninstall first, because uninstalling deletes the save. The title screen shows which version you are running, after Heart & Soul's own: `v2.0.6 RECOMP 0.4.12`.
+**Updating from 0.4.10 or later:** install the new APK over the old one. Your save is kept. Do not uninstall first, because uninstalling deletes the save. The title screen shows which version you are running, after Heart & Soul's own: `v2.0.6 RECOMP 0.4.15`.
 
 **Coming from an older version** (aabrole's 0.4.0 or earlier, or a test build): 0.4.10 and later are signed with a new key, so Android will not install it over those, and you must uninstall first. **Uninstalling deletes your save**, and versions before 0.4.7 have no EXPORT SAVE, so copy it off first:
 
@@ -33,8 +33,11 @@ Requirements: Android 8 or newer on an ARM device. The APK contains both a 64-bi
 - **Single-screen handhelds** (0.4.3 to 0.4.5). On a device with one screen, such as the Mangmi Air X, the bottom screen opens as a pop-up over the game with **L2**, in a FIT or FULL size, and works with the controller as well as touch. See [The bottom screen](#the-bottom-screen).
 - **Save backups, EXPORT SAVE and IMPORT SAVE** (0.4.7). Each save is written safely (a crash mid-save keeps the old save whole) and the last 5 are kept as backups. See [Saves](#saves).
 - **OPTION tab** (0.4.8): change scaling, fast forward and the pop-up size mid-game.
+- **Speed choices** (0.4.15): play at 1×, 1.5× or 2× normal speed, and pick 3×, 5× or 8× for fast forward, from the OPTION tab. Music keeps its tempo at every speed.
+- **Smoother frame pacing** (0.4.15): at normal speed the game is locked to the screen's refresh, which removes an occasional doubled or skipped frame.
+- **Soft reset restarts the game** (0.4.15): the end of the credits and A+B+START+SELECT go back to the title screen, as on a GBA, instead of closing the app.
 - **Permanent signing key** (0.4.10): later updates install over 0.4.10 and keep your save.
-- **Crash fixes:** learning a move by forgetting one (0.4.1), trades with NPCs (0.4.2), opening a PC box (0.4.9), a Substitute breaking in battle (0.4.10), warping into the Hall of Fame after the Champion (0.4.12), and the map turning to garbage during a phone call in widescreen (0.4.6). Most were memory bugs the GBA put up with and a native build does not.
+- **Crash fixes:** learning a move by forgetting one (0.4.1), trades with NPCs (0.4.2), opening a PC box (0.4.9), a Substitute breaking in battle (0.4.10), warping into the Hall of Fame after the Champion (0.4.12), pressing A+B+START+SELECT (0.4.15), and the map turning to garbage during a phone call in widescreen (0.4.6). Most were memory bugs the GBA put up with and a native build does not.
 - **Fixes from pokeemerald-expansion** (0.4.11), the engine Heart & Soul is built on: 18 bug fixes from its later patch releases, among them freezes and memory errors in battle animations, the AI picking a switch with no Pokémon to switch to, and gaining several levels at once teaching the wrong moves.
 - **Error checks no longer freeze the game** (0.4.11): a failed check that would show the GBA's crash screen is written to the log and the game carries on.
 - **APKs are built on GitHub Actions** (0.4.1), so no local Android toolchain is needed.
@@ -46,7 +49,7 @@ Requirements: Android 8 or newer on an ARM device. The APK contains both a 64-bi
 - **Widescreen and zoomed out.** Widescreen (288×160) shows more of the map to the left and right. Zoomed out (288×216, 4:3) also adds rows above and below, so a 4:3 screen like the Anbernic RG DS's is filled with more of the map instead of black bars. Original (240×160) is the GBA picture. Widescreen is the default on 16:9 screens, zoomed out on 4:3 screens.
 - **Scaling.** Fit (as big as fits), pixel perfect (whole-number zoom, every pixel the same size) or stretch (fills the screen, changes the shape).
 - **Bottom screen companion.** A companion that reads the game as you play, drawn in the game's own font and icons: on a second screen, or as a pop-up on one screen. See below.
-- **Fast forward.** The right trigger (R2) fast-forwards. Pick HOLD (while held), TOGGLE (one pull on, the next off) or SMART (toggle, but menus run at normal speed so the cursor does not race).
+- **Speed and fast forward.** Choose the normal speed (1×, 1.5× or 2×) and the fast forward speed (3×, 5× or 8×). The right trigger (R2) fast-forwards: pick HOLD (while held), TOGGLE (one pull on, the next off) or SMART (toggle, but menus run at normal speed so the cursor does not race). 1×, 2× and 3× scroll perfectly evenly; at 1.5× scrolling is very slightly uneven.
 - **Controller support.** Built-in controls and gamepads work. The button labelled A is A.
 - **Save backups** and **export and import** of saves.
 
@@ -61,7 +64,7 @@ A status line (name, place, money, badges, play time, fast forward) and eight ta
 - **DEX:** your Pokédex with seen and caught marks. Each entry has the Pokémon's picture, Pokédex text, base stats, abilities, evolutions, the moves it learns and where to find it.
 - **GUIDE:** HERE lists the wild Pokémon on your route (grass, surfing, Rock Smash, each rod) with levels and odds; ones you have not seen stay hidden until touched. NEXT BOSS names your next gym leader or League opponent, with their team behind a button so nothing is spoiled by accident.
 - **CARD:** your trainer card, with all sixteen badges.
-- **OPTION:** scaling, fast forward and (on the pop-up) its size, changed at once and kept for the next start.
+- **OPTION:** scaling, fast forward, the game speed, the fast forward speed and (on the pop-up) its size, changed at once and kept for the next start.
 
 Everything comes straight from the game's own data, so it is exact for Heart & Soul, including the gym leaders whose teams depend on the order you beat them. On handhelds whose second screen runs its own launcher, such as the RG DS, the bottom screen opens over that launcher and the controller stays on the game.
 
@@ -90,14 +93,13 @@ Your save is `Android/data/com.heartsoul.recomp/files/pokeemerald.sav` on the de
 ## Known issues
 
 - The game has been played to the credits, but not every area and event after Goldenrod City has been tried. If something crashes, note what you were doing and report it.
-- After the credits, the app closes instead of going back to the title screen (as does holding A+B+START+SELECT). Nothing is lost: the game saves in the Hall of Fame. Open the app again to continue.
 - Very occasionally Android has closed the app while drawing the screen. Save often.
 - On an RG DS running 0.3.0 the bottom screen stayed on the launcher. It has not been tested there since; if it still does, please report it with the output of `adb logcat -s HeartSoul`.
 - Holding R and pressing START in the field opens Heart & Soul's developer debug menu. It can change or break your save, and some pages crash (Trainers). Export your save before using it.
 - The bottom screen's matchups and BEST tags go by types, power and stats only; abilities, items and weather are not counted.
 - In widescreen and zoomed out, a few screens (title, menus, bag, party) keep their GBA size with black bars around them, and in zoomed out battles have bars above and below, as designed.
 - Zoomed out: weather such as rain does not reach the extra rows, and very tall objects can appear at the top edge all at once.
-- PICTURE (original, widescreen, zoomed out) applies when the game starts: to change it, close the app from recent apps and open it again. Scaling, fast forward and the pop-up size change at once from the bottom screen's OPTION tab.
+- PICTURE (original, widescreen, zoomed out) applies when the game starts: to change it, close the app from recent apps and open it again. Scaling, fast forward, the speeds and the pop-up size change at once from the bottom screen's OPTION tab.
 - Game launchers such as Cocoon Shell keep their own artwork for each game and may keep showing an old or default icon after an update. Set it in the launcher (in Cocoon: Edit Game Artwork, then Upload Icon) using [`port/icon/icon-512.png`](port/icon/icon-512.png).
 
 Report problems on the [Issues](../../issues) page with your device model and what you were doing.
