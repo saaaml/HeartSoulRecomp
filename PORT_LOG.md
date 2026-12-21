@@ -121,9 +121,28 @@ Rules for this log:
   updated for 0.4.12, with the app closing after the credits as a known
   issue.
 
+- **Frame pacing (0.4.13):** owner felt normal speed sluggish with slight
+  lag (plays mostly in turbo). Perf log showed a steady 60.0 passes/s and
+  the display at 60.000004 Hz, so not slowness. Cause: the main loop's
+  fixed-timestep accumulator at 1/60 s against a 60 Hz vsync sits on a step
+  boundary, so jitter gives 0-step passes (frame shown twice) then 2-step
+  passes (only the first is drawn). Fix in `src/platform/sdl2.c`: passes
+  within 1 ms of 1-3 steps run exactly that many (accumulator reset to half
+  a step); others (90/120 Hz, turbo) use measured time. Also passes over
+  250 ms (resume from background) count as one step instead of catching up.
+  Perf log adds `locked`, `no step`, `extra steps`. Checked locally with
+  `clang -fsyntax-only` on sdl2.c: needs `-DPLATFORM_SDL2` (the whole file
+  is inside it; without it an injected typo compiled "clean"), the JDK's
+  jni.h, `-D_FORTIFY_SOURCE=0`, `-D_XOPEN_SOURCE=700`, and empty stubs for
+  the generated `constants/map_groups.h` and
+  `constants/region_map_sections.h`.
+
 ### Next
 
-1. The owner runs the workflow, installs 0.4.13 and checks: the credits
+1. The owner runs the workflow, installs 0.4.13 and checks normal-speed
+   smoothness (walking, scrolling), turbo, leaving and returning to the app,
+   and `adb logcat -s SDL/APP | grep perf` (expect `no step 0, extra steps
+   0` at normal speed). Also: the credits
    (watch them again from a save, or skip) end on the copyright/title
    screen, and A+B+START+SELECT in the field restarts the game. Then
    release, and drop the "app closes after the credits" known issue from the README.
