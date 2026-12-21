@@ -163,9 +163,17 @@ Rules for this log:
   cleanly (0)", `:restart` exited, a new game process started
   HeartSoulActivity, all within about 0.2 s. No crash, no `[assert]`.
 
+- **Berry Program Update after a reset (0.4.15):** after A+B+START+SELECT
+  the owner landed on Emerald's Berry Program Update screen: the title
+  screen opens it on B+SELECT (`BERRY_UPDATE_BUTTON_COMBO`), still held
+  from the reset. It needs a link cable to a Ruby/Sapphire GBA, so the
+  combo is left out under PORTABLE in `src/title_screen.c`. Clear save
+  (B+SELECT+UP, asks first) and the clock reset (B+SELECT+LEFT) stay.
+  Version bumped to 0.4.15 so the device build is distinct.
+
 ### Next
 
-1. Release 0.4.14 when the owner says so (drop the "app closes after the
+1. Release 0.4.15 (after a check on the device) when the owner says so (drop the "app closes after the
    credits" known issue from the README). The owner keeps evaluating
    normal-speed
    smoothness (walking, scrolling), turbo, leaving and returning to the app,
