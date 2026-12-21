@@ -126,7 +126,7 @@ Rules for this log:
 1. The owner runs the workflow, installs 0.4.13 and checks: the credits
    (watch them again from a save, or skip) end on the copyright/title
    screen, and A+B+START+SELECT in the field restarts the game. Then
-   release (README still says 0.4.10).
+   release, and drop the "app closes after the credits" known issue from the README.
 2. Older items: message box frames after a call; BAG scrolling.
 
 ---
