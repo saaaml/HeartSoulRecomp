@@ -38,8 +38,9 @@ import java.util.Set;
  * moves as touch buttons, each marked SUPER, RESISTED or NO EFFECT against
  * the foe's types; and Bag / Pokémon / Run.
  * BAG: the pockets, their items, and the touched item's icon and text.
- * OPTION: scaling, fast forward and (in the single-screen pop-up) the
- * pop-up's size, changed at once, mid-game, and kept for the next start.
+ * OPTION: scaling, fast forward, the game speed and the fast forward speed,
+ * and (in the single-screen pop-up) the pop-up's size, changed at once,
+ * mid-game, and kept for the next start.
  *
  * A touch on a battle button only sends a request to the game. What is on
  * screen changes when the next snapshot says the game did.
@@ -100,12 +101,17 @@ final class BottomScreenView extends View {
     // the map layers in video memory, which cannot change under a running map.
     private static final int SETTING_SCALE = 0;
     private static final int SETTING_FAST_FORWARD = 1;
-    private static final int SETTING_POPUP = 2;
+    private static final int SETTING_SPEED = 2;
+    private static final int SETTING_TURBO = 3;
+    private static final int SETTING_POPUP = 4; // last: only in the single-screen pop-up
     private static final int SETTING_STRIDE = 8;
-    private static final String[] SETTING_LABELS = { "SCALING", "FAST FORWARD (R2)", "POP-UP SIZE" };
+    private static final String[] SETTING_LABELS = { "SCALING", "FAST FORWARD (R2)", "SPEED", "FAST FORWARD SPEED",
+        "POP-UP SIZE" };
     private static final String[][] SETTING_CHOICES = {
         { "FIT", "PIXEL PERFECT", "STRETCH" },
         { "HOLD", "TOGGLE", "SMART" },
+        { "1x", "1.5x", "2x" },
+        { "3x", "5x", "8x" },
         { "FIT", "FULL" },
     };
     private static final String[][] SETTING_DESCRIPTIONS = {
@@ -113,6 +119,8 @@ final class BottomScreenView extends View {
             "Fills the screen, changes the shape." },
         { "Fast forward while R2 is held down.", "R2 turns fast forward on, R2 again turns it off.",
             "As TOGGLE, but menus run at normal speed." },
+        { "As on a GBA.", "A little faster. Scrolling is slightly uneven.", "Twice as fast." },
+        { "Three times as fast.", "Five times as fast.", "Eight times as fast." },
         { "Over the game, full height.", "Over the whole screen." },
     };
 
@@ -646,6 +654,10 @@ final class BottomScreenView extends View {
                 return settings().scale;
             case SETTING_FAST_FORWARD:
                 return settings().fastForward;
+            case SETTING_SPEED:
+                return settings().speed;
+            case SETTING_TURBO:
+                return settings().turbo;
             default:
                 return popupHost != null && popupHost.isFullPopup() ? Settings.POPUP_FULL : Settings.POPUP_FIT;
         }
@@ -666,6 +678,16 @@ final class BottomScreenView extends View {
                     Settings.saveFastForward(getContext(), choice);
                     DualScreenBridge.nativeSetFastForwardMode(choice);
                     break;
+                case SETTING_SPEED:
+                    current.speed = choice;
+                    Settings.saveSpeed(getContext(), choice);
+                    DualScreenBridge.nativeSetSpeed(choice);
+                    break;
+                case SETTING_TURBO:
+                    current.turbo = choice;
+                    Settings.saveTurbo(getContext(), choice);
+                    DualScreenBridge.nativeSetTurbo(choice);
+                    break;
                 default:
                     if (popupHost != null) {
                         current.popupSize = choice;
@@ -685,7 +707,7 @@ final class BottomScreenView extends View {
      */
     private void drawSettings(Canvas canvas, int left, int top, int right, int bottom) {
         int gap = GAP * s;
-        int rows = popupHost != null ? 3 : 2;
+        int rows = popupHost != null ? SETTING_POPUP + 1 : SETTING_POPUP;
         int noteHeight = lineBox(gba.small) + 2 * (PAD_Y + 1) * s;
         int mainLine = lineBox(gba.main);
         int wanted = mainLine + s + (mainLine + 4 * s) + s + lineBox(gba.small) + 2 * (PAD_Y + 1) * s;

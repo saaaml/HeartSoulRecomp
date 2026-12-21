@@ -9,7 +9,8 @@ import android.util.Log;
 /**
  * The choices made on the start screen, kept between launches, and how they
  * reach the game: as environment variables that src/platform/sdl2.c reads
- * when the game starts (HNS_WIDESCREEN, HNS_TALL, HNS_SCALE, HNS_FAST_FORWARD). They are set in
+ * when the game starts (HNS_WIDESCREEN, HNS_TALL, HNS_SCALE, HNS_FAST_FORWARD, HNS_SPEED,
+ * HNS_TURBO). They are set in
  * this process before SDL starts the game, so a change applies from the next
  * start of the game.
  */
@@ -35,6 +36,8 @@ final class Settings {
     private static final String KEY_FAST_FORWARD_TOGGLE = "fast_forward_toggle"; // 0.4 test builds
     private static final String KEY_FAST_FORWARD = "fast_forward";
     private static final String KEY_POPUP_SIZE = "popup_size";
+    private static final String KEY_SPEED = "speed";
+    private static final String KEY_TURBO = "turbo";
 
     /** On a device with one screen, how big the bottom screen's pop-up is. */
     static final int POPUP_FIT = 0;  // the bottom screen's own shape, full height
@@ -47,11 +50,21 @@ final class Settings {
     static final int FAST_FORWARD_SMART = 2;  // as TOGGLE, but menus run at normal speed
     static final int FAST_FORWARD_COUNT = 3;
 
+    /** The game's speed without fast forward: 1x, 1.5x, 2x. */
+    static final int SPEED_NORMAL = 0;
+    static final int SPEED_COUNT = 3;
+
+    /** The fast forward speed (R2): 3x, 5x, 8x. */
+    static final int TURBO_DEFAULT = 1; // 5x, as before it could be chosen
+    static final int TURBO_COUNT = 3;
+
     int picture;
     int scale;
     boolean bottomScreen;
     int fastForward;
     int popupSize;
+    int speed;
+    int turbo;
 
     /** Game pixels across and down for a picture choice. */
     static int frameWidth(int picture) {
@@ -86,6 +99,8 @@ final class Settings {
         settings.fastForward = clamp(prefs.getInt(KEY_FAST_FORWARD, oldDefault), FAST_FORWARD_COUNT,
                 FAST_FORWARD_TOGGLE);
         settings.popupSize = clamp(prefs.getInt(KEY_POPUP_SIZE, POPUP_FIT), POPUP_COUNT, POPUP_FIT);
+        settings.speed = clamp(prefs.getInt(KEY_SPEED, SPEED_NORMAL), SPEED_COUNT, SPEED_NORMAL);
+        settings.turbo = clamp(prefs.getInt(KEY_TURBO, TURBO_DEFAULT), TURBO_COUNT, TURBO_DEFAULT);
         return settings;
     }
 
@@ -96,6 +111,8 @@ final class Settings {
                 .putBoolean(KEY_BOTTOM_SCREEN, bottomScreen)
                 .putInt(KEY_FAST_FORWARD, fastForward)
                 .putInt(KEY_POPUP_SIZE, popupSize)
+                .putInt(KEY_SPEED, speed)
+                .putInt(KEY_TURBO, turbo)
                 .apply();
     }
 
@@ -111,6 +128,14 @@ final class Settings {
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putInt(KEY_FAST_FORWARD, value).apply();
     }
 
+    static void saveSpeed(Context context, int value) {
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putInt(KEY_SPEED, value).apply();
+    }
+
+    static void saveTurbo(Context context, int value) {
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putInt(KEY_TURBO, value).apply();
+    }
+
     static void savePopupSize(Context context, int value) {
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putInt(KEY_POPUP_SIZE, value).apply();
     }
@@ -122,6 +147,8 @@ final class Settings {
         setenv("HNS_SCALE", scale == SCALE_INTEGER ? "integer" : scale == SCALE_STRETCH ? "stretch" : "fit");
         setenv("HNS_FAST_FORWARD", fastForward == FAST_FORWARD_SMART ? "smart"
                 : fastForward == FAST_FORWARD_TOGGLE ? "toggle" : "hold");
+        setenv("HNS_SPEED", Integer.toString(speed));
+        setenv("HNS_TURBO", Integer.toString(turbo));
     }
 
     private static void setenv(String name, String value) {

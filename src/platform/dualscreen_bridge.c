@@ -63,6 +63,7 @@
 
 // src/platform/sdl2.c: above 1 while the game runs fast.
 extern double timeScale;
+extern double gNormalTimeScale;
 
 struct InjectedKeys
 {
@@ -542,7 +543,7 @@ void DualScreen_FillSnapshot(struct DualScreenSnapshot *snapshot)
 
     memset(snapshot, 0, sizeof(*snapshot));
     snapshot->frame = sFrame;
-    snapshot->fastForward = timeScale > 1.0;
+    snapshot->fastForward = timeScale > gNormalTimeScale;
 
     // The save blocks and the party hold nothing useful until a game has been
     // continued or started, and the field is the first screen after either.
@@ -2450,6 +2451,20 @@ JNIEXPORT void JNICALL Java_com_heartsoul_recomp_DualScreenBridge_nativeSetFastF
     (void)env;
     (void)clazz;
     Platform_RequestFastForwardMode(mode);
+}
+
+JNIEXPORT void JNICALL Java_com_heartsoul_recomp_DualScreenBridge_nativeSetSpeed(JNIEnv *env, jclass clazz, jint choice)
+{
+    (void)env;
+    (void)clazz;
+    Platform_RequestSpeed(choice);
+}
+
+JNIEXPORT void JNICALL Java_com_heartsoul_recomp_DualScreenBridge_nativeSetTurbo(JNIEnv *env, jclass clazz, jint choice)
+{
+    (void)env;
+    (void)clazz;
+    Platform_RequestTurbo(choice);
 }
 #endif // __ANDROID__
 

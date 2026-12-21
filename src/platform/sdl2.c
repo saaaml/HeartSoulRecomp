@@ -69,6 +69,16 @@ double lastGameTime = 0;
 double curGameTime = 0;
 double fixedTimestep = 1.0 / 60.0; // 16.666667ms
 double timeScale = 1.0;
+// The speeds timeScale switches between, chosen on the bottom screen's OPTION
+// tab (HNS_SPEED, HNS_TURBO): normal, and fast forward with R2. Fast forward
+// is on while timeScale is above gNormalTimeScale (the ▶▶ on the bottom
+// screen).
+double gNormalTimeScale = 1.0;
+static double sFastTimeScale = 5.0;
+static const double sNormalSpeeds[] = { 1.0, 1.5, 2.0 };
+static const double sFastSpeeds[] = { 3.0, 5.0, 8.0 };
+static void SetFastForward(bool fast);
+static void SetSpeeds(int normal, int fast);
 // HNS_FAST_FORWARD=toggle: a pull of the right trigger turns fast forward on,
 // the next pull turns it off. Otherwise (hold) it runs while the trigger is in.
 // smart: as toggle, but menus run at normal speed (DualScreen_IsSlowScreen),
@@ -675,6 +685,9 @@ int main(int argc, char **argv)
         sFastForwardSmart = mode != NULL && strcmp(mode, "smart") == 0;
         sFastForwardToggle = sFastForwardSmart || (mode != NULL && strcmp(mode, "toggle") == 0);
     }
+    // 0 1x, 1 1.5x, 2 2x; and 0 3x, 1 5x, 2 8x.
+    SetSpeeds(getenv("HNS_SPEED") != NULL ? (int)strtol(getenv("HNS_SPEED"), NULL, 10) : 0,
+              getenv("HNS_TURBO") != NULL ? (int)strtol(getenv("HNS_TURBO"), NULL, 10) : 1);
 
     // Created at the largest geometry. Only the top-left gRenderWidth x
     // gRenderHeight is uploaded and drawn, so widescreen and the tall screen
@@ -747,13 +760,15 @@ int main(int argc, char **argv)
             deltaTime = fixedTimestep;
         //apply speedup
         speed = timeScale;
-        if (sFastForwardSmart && timeScale > 1.0 && DualScreen_IsSlowScreen())
-            speed = 1.0;
+        if (sFastForwardSmart && timeScale > gNormalTimeScale && DualScreen_IsSlowScreen())
+            speed = gNormalTimeScale;
         deltaTime *= speed;
 
         if (!paused)
         {
-            int steps = speed == 1.0 ? VsyncLockedSteps(deltaTime) : 0;
+            // Locks at 1x, 2x and 3x, a whole number of steps per refresh;
+            // other speeds do not match and use the time measured.
+            int steps = VsyncLockedSteps(deltaTime);
 
             if (steps > 0)
             {
@@ -1107,6 +1122,27 @@ static bool sPadTriggerIn;
 // since the renderer belongs to its thread. -1: nothing asked.
 static SDL_atomic_t sRequestedScaleMode = { -1 };
 static SDL_atomic_t sRequestedFastForward = { -1 };
+static SDL_atomic_t sRequestedSpeed = { -1 };
+static SDL_atomic_t sRequestedTurbo = { -1 };
+
+// Runs the game at the fast forward speed or the normal one.
+static void SetFastForward(bool fast)
+{
+    timeScale = fast ? sFastTimeScale : gNormalTimeScale;
+}
+
+// Picks the normal and fast forward speeds by their place in sNormalSpeeds
+// and sFastSpeeds, keeping fast forward on or off as it was.
+static void SetSpeeds(int normal, int fast)
+{
+    bool wasFast = timeScale > gNormalTimeScale;
+
+    if (normal >= 0 && normal < (int)ARRAY_COUNT(sNormalSpeeds))
+        gNormalTimeScale = sNormalSpeeds[normal];
+    if (fast >= 0 && fast < (int)ARRAY_COUNT(sFastSpeeds))
+        sFastTimeScale = sFastSpeeds[fast];
+    SetFastForward(wasFast);
+}
 
 void Platform_RequestScaleMode(int mode)
 {
@@ -1118,6 +1154,18 @@ void Platform_RequestFastForwardMode(int mode)
 {
     if (mode >= 0 && mode <= 2)
         SDL_AtomicSet(&sRequestedFastForward, mode);
+}
+
+void Platform_RequestSpeed(int choice)
+{
+    if (choice >= 0 && choice < (int)ARRAY_COUNT(sNormalSpeeds))
+        SDL_AtomicSet(&sRequestedSpeed, choice);
+}
+
+void Platform_RequestTurbo(int choice)
+{
+    if (choice >= 0 && choice < (int)ARRAY_COUNT(sFastSpeeds))
+        SDL_AtomicSet(&sRequestedTurbo, choice);
 }
 
 static void ApplyRequestedSettings(void)
@@ -1139,7 +1187,14 @@ static void ApplyRequestedSettings(void)
         // trigger in, so fast forward is never left on with no way to see why.
         sPadFastForward = !sFastForwardToggle && sPadTriggerIn;
         if (!speedUp)
-            timeScale = sPadFastForward ? 5.0 : 1.0;
+            SetFastForward(sPadFastForward);
+    }
+    {
+        int normal = SDL_AtomicSet(&sRequestedSpeed, -1);
+        int fast = SDL_AtomicSet(&sRequestedTurbo, -1);
+
+        if (normal >= 0 || fast >= 0)
+            SetSpeeds(normal, fast);
     }
 }
 
@@ -1227,7 +1282,7 @@ void ProcessEvents(void)
                     sPadFastForward = in;
                 }
                 if (!speedUp)
-                    timeScale = sPadFastForward ? 5.0 : 1.0;
+                    SetFastForward(sPadFastForward);
             }
             break;
         case SDL_KEYUP:
@@ -1247,7 +1302,7 @@ void ProcessEvents(void)
                 if (speedUp)
                 {
                     speedUp = false;
-                    timeScale = 1.0;
+                    SetFastForward(false);
                     //SDL_ClearQueuedAudio(1);
                     //SDL_PauseAudio(0);
                 }
@@ -1283,7 +1338,7 @@ void ProcessEvents(void)
                 if (!speedUp)
                 {
                     speedUp = true;
-                    timeScale = 5.0;
+                    SetFastForward(true);
                     //SDL_PauseAudio(1);
                 }
                 break;
@@ -1347,11 +1402,11 @@ u16 GetXInputKeys()
         /* Speedup */
         // Note: 'speedup' variable is only (un)set on keyboard input
         double oldTimeScale = timeScale;
-        timeScale = (state.Gamepad.bRightTrigger > 0x80 || speedUp) ? 5.0 : 1.0;
+        SetFastForward(state.Gamepad.bRightTrigger > 0x80 || speedUp);
 
         if (oldTimeScale != timeScale)
         {
-            if (timeScale > 1.0)
+            if (timeScale > gNormalTimeScale)
             {
                 SDL_PauseAudio(1);
             }

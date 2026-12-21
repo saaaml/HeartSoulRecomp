@@ -37,6 +37,7 @@ double lastGameTime = 0;
 double curGameTime = 0;
 double fixedTimestep = 1.0 / 60.0; // 16.666667ms
 double timeScale = 1.0;
+double gNormalTimeScale = 1.0; // the speed without fast forward (dualscreen_bridge.c)
 struct SiiRtcInfo internalClock;
 char const* savePath = "pokeemerald.sav";
 int frameSkipSet = 1;

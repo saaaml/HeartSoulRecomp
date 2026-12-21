@@ -77,4 +77,10 @@ public final class DualScreenBridge {
 
     /** What R2 does, from the next frame: Settings.FAST_FORWARD_* (0 hold, 1 toggle, 2 smart). */
     public static native void nativeSetFastForwardMode(int mode);
+
+    /** The game's speed without fast forward, from the next frame: Settings.speed (0 1x, 1 1.5x, 2 2x). */
+    public static native void nativeSetSpeed(int choice);
+
+    /** The fast forward speed, from the next frame: Settings.turbo (0 3x, 1 5x, 2 8x). */
+    public static native void nativeSetTurbo(int choice);
 }

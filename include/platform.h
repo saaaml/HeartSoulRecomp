@@ -65,9 +65,13 @@ void Platform_SetTallScreen(bool32 enabled);
 
 // From the bottom screen's SETTINGS tab, on another thread; applied before
 // the next frame. Scale: 0 fit, 1 integer, 2 stretch (as HNS_SCALE). Fast
-// forward: 0 hold, 1 toggle, 2 smart (as HNS_FAST_FORWARD).
+// forward: 0 hold, 1 toggle, 2 smart (as HNS_FAST_FORWARD). Speed: 0 1x,
+// 1 1.5x, 2 2x (as HNS_SPEED). Turbo, the fast forward speed: 0 3x, 1 5x,
+// 2 8x (as HNS_TURBO).
 void Platform_RequestScaleMode(int mode);
 void Platform_RequestFastForwardMode(int mode);
+void Platform_RequestSpeed(int choice);
+void Platform_RequestTurbo(int choice);
 
 void Platform_StoreSaveFile(void);
 void Platform_Log(const char *message);
