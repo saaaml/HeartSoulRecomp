@@ -137,9 +137,18 @@ Rules for this log:
   the generated `constants/map_groups.h` and
   `constants/region_map_sections.h`.
 
+- **0.4.13 on the device** (run 50704370696, `adb install -r`, save
+  `4cab303c...` unchanged): owner says it "seems quite normal", still
+  evaluating. First perf windows: most 5 s windows `no step 0, extra
+  steps 0`; a few `1/1` (single late vsyncs); startup and one window at
+  58.9 passes/s higher (3/9, 5/8). Only about half the passes land within
+  the 1 ms lock tolerance; the half step kept in hand still gives them one
+  step. If stutter remains, try a 2 ms tolerance. No crashes; the restart
+  was not tried yet.
+
 ### Next
 
-1. The owner runs the workflow, installs 0.4.13 and checks normal-speed
+1. The owner keeps evaluating 0.4.13: normal-speed
    smoothness (walking, scrolling), turbo, leaving and returning to the app,
    and `adb logcat -s SDL/APP | grep perf` (expect `no step 0, extra steps
    0` at normal speed). Also: the credits
