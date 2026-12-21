@@ -106,8 +106,12 @@ void MainLoop()
      && JOY_HELD_RAW(A_BUTTON)
      && JOY_HELD_RAW(B_START_SELECT) == B_START_SELECT)
     {
+#ifndef PORTABLE
+        // The wireless adapter is never set up natively (no InitRFU), and
+        // stopping it read uninitialised state and crashed.
         rfu_REQ_stopMode();
         rfu_waitREQComplete();
+#endif
         DoSoftReset();
     }
 
