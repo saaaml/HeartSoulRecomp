@@ -8,22 +8,22 @@ This is sam-ling's fork of [aabrole's HeartSoulRecomp](https://github.com/aabrol
 
 This is a fan project. It is not affiliated with or endorsed by Nintendo, Game Freak, The Pokémon Company or the Heart & Soul team.
 
-**Status: test build 0.4.10.** This fork is played on a Mangmi Air X (one screen) into Goldenrod City, including trades, the PC boxes, phone calls, saving and loading. aabrole's 0.4.0 was played on an AYN Thor and 0.3.0 ran on an Anbernic RG DS; this fork's changes have not been tried on a dual-screen device yet. Expect bugs.
+**Status: test build 0.4.12.** This fork has been played on a Mangmi Air X (one screen) through the Elite Four and the Champion to the Hall of Fame and the credits, including trades, the PC boxes, phone calls, saving and loading. aabrole's 0.4.0 was played on an AYN Thor and 0.3.0 ran on an Anbernic RG DS; this fork's changes have not been tried on a dual-screen device yet. Expect bugs.
 
 ## Download and install
 
-**[Download HeartSoulRecomp-0.4.10.apk](https://github.com/sam-ling/HeartSoulRecomp/releases/download/v0.4.10/HeartSoulRecomp-0.4.10.apk)** (96 MB). Every version and its notes are on the [Releases](https://github.com/sam-ling/HeartSoulRecomp/releases) page.
+**[Download HeartSoulRecomp-0.4.12.apk](https://github.com/sam-ling/HeartSoulRecomp/releases/download/v0.4.12/HeartSoulRecomp-0.4.12.apk)** (96 MB). Every version and its notes are on the [Releases](https://github.com/sam-ling/HeartSoulRecomp/releases) page.
 
 1. Download the APK on your device, or copy it over from a computer.
 2. Open it and allow installing from unknown sources when Android asks.
 3. Launch **Heart & Soul**.
 
-**Updating from 0.4.10 or later:** install the new APK over the old one. Your save is kept. Do not uninstall first, because uninstalling deletes the save. The title screen shows which version you are running, after Heart & Soul's own: `v2.0.6 RECOMP 0.4.10`.
+**Updating from 0.4.10 or later:** install the new APK over the old one. Your save is kept. Do not uninstall first, because uninstalling deletes the save. The title screen shows which version you are running, after Heart & Soul's own: `v2.0.6 RECOMP 0.4.12`.
 
-**Coming from an older version** (aabrole's 0.4.0 or earlier, or a test build): 0.4.10 is signed with a new key, so Android will not install it over those, and you must uninstall first. **Uninstalling deletes your save**, and versions before 0.4.7 have no EXPORT SAVE, so copy it off first:
+**Coming from an older version** (aabrole's 0.4.0 or earlier, or a test build): 0.4.10 and later are signed with a new key, so Android will not install it over those, and you must uninstall first. **Uninstalling deletes your save**, and versions before 0.4.7 have no EXPORT SAVE, so copy it off first:
 
 1. Copy `Android/data/com.heartsoul.recomp/files/pokeemerald.sav` to Downloads. On Android 11 and later most file managers cannot reach `Android/data`; from a computer, `adb pull /sdcard/Android/data/com.heartsoul.recomp/files/pokeemerald.sav` works.
-2. Uninstall the old version and install 0.4.10.
+2. Uninstall the old version and install the new one.
 3. Open it once, choose **IMPORT SAVE** on the start screen, then **Choose a file…** and pick your copy.
 
 Requirements: Android 8 or newer on an ARM device. The APK contains both a 64-bit (`arm64-v8a`) and a 32-bit (`armeabi-v7a`) build, and Android picks the right one, so it also installs on 64-bit-only systems such as some custom handheld firmware.
@@ -34,7 +34,9 @@ Requirements: Android 8 or newer on an ARM device. The APK contains both a 64-bi
 - **Save backups, EXPORT SAVE and IMPORT SAVE** (0.4.7). Each save is written safely (a crash mid-save keeps the old save whole) and the last 5 are kept as backups. See [Saves](#saves).
 - **OPTION tab** (0.4.8): change scaling, fast forward and the pop-up size mid-game.
 - **Permanent signing key** (0.4.10): later updates install over 0.4.10 and keep your save.
-- **Crash fixes:** learning a move by forgetting one (0.4.1), trades with NPCs (0.4.2), opening a PC box (0.4.9), a Substitute breaking in battle (0.4.10), and the map turning to garbage during a phone call in widescreen (0.4.6). Most were memory bugs the GBA put up with and a native build does not.
+- **Crash fixes:** learning a move by forgetting one (0.4.1), trades with NPCs (0.4.2), opening a PC box (0.4.9), a Substitute breaking in battle (0.4.10), warping into the Hall of Fame after the Champion (0.4.12), and the map turning to garbage during a phone call in widescreen (0.4.6). Most were memory bugs the GBA put up with and a native build does not.
+- **Fixes from pokeemerald-expansion** (0.4.11), the engine Heart & Soul is built on: 18 bug fixes from its later patch releases, among them freezes and memory errors in battle animations, the AI picking a switch with no Pokémon to switch to, and gaining several levels at once teaching the wrong moves.
+- **Error checks no longer freeze the game** (0.4.11): a failed check that would show the GBA's crash screen is written to the log and the game carries on.
 - **APKs are built on GitHub Actions** (0.4.1), so no local Android toolchain is needed.
 
 ## Features
@@ -87,7 +89,8 @@ Your save is `Android/data/com.heartsoul.recomp/files/pokeemerald.sav` on the de
 
 ## Known issues
 
-- The game has been played into Goldenrod City. Later areas may still crash. If one does, note what you were doing and report it.
+- The game has been played to the credits, but not every area and event after Goldenrod City has been tried. If something crashes, note what you were doing and report it.
+- After the credits, the app closes instead of going back to the title screen (as does holding A+B+START+SELECT). Nothing is lost: the game saves in the Hall of Fame. Open the app again to continue.
 - Very occasionally Android has closed the app while drawing the screen. Save often.
 - On an RG DS running 0.3.0 the bottom screen stayed on the launcher. It has not been tested there since; if it still does, please report it with the output of `adb logcat -s HeartSoul`.
 - Holding R and pressing START in the field opens Heart & Soul's developer debug menu. It can change or break your save, and some pages crash (Trainers). Export your save before using it.
