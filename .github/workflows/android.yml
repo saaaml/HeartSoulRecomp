@@ -116,3 +116,6 @@ jobs:
         with:
           name: heartsoul-apk
           path: android/app/build/outputs/apk/*/*.apk
+          # A built APK is a full game with Nintendo's assets: keep it on
+          # this public repo only as long as it takes to download it.
+          retention-days: 1

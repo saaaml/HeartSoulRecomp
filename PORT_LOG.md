@@ -31,6 +31,9 @@ Rules for this log:
 - README: the download link is replaced by a note that only source is
   shared and the APK is built with the Actions workflow. CLAUDE.md: the
   release rule now says not to publish APKs; versions are marked by tags.
+- The workflow's APK artifact now expires after 1 day (was 90), since
+  any signed-in GitHub user can download artifacts on a public repo. The
+  last stored one (0.4.15) was deleted; download a new build the same day.
 
 ### Next
 
