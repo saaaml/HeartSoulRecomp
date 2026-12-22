@@ -12,9 +12,9 @@ This is a fan project. It is not affiliated with or endorsed by Nintendo, Game F
 
 ## Download and install
 
-**[Download HeartSoulRecomp-0.4.15.apk](https://github.com/saaaml/HeartSoulRecomp/releases/download/v0.4.15/HeartSoulRecomp-0.4.15.apk)** (96 MB). Every version and its notes are on the [Releases](https://github.com/saaaml/HeartSoulRecomp/releases) page.
+This fork does not publish ready-made APKs. The game's graphics, music and maps belong to Nintendo and Game Freak, so only the source is shared. To play it, build the APK yourself from your own fork with the GitHub Actions workflow (see [Building](#building)); the tagged versions (`v0.4.10`, `v0.4.12`, `v0.4.15`) are the builds that were played on the device.
 
-1. Download the APK on your device, or copy it over from a computer.
+1. Copy the APK to your device.
 2. Open it and allow installing from unknown sources when Android asks.
 3. Launch **Heart & Soul**.
 

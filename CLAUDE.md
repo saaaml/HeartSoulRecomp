@@ -20,10 +20,12 @@ RG DS. The fork's owner plays on a Mangmi Air X (one screen, adb model
 - `master` is pristine HnS upstream. All work goes on `port`.
 - Never commit a ROM, a save, a built APK or binary, or the signing key
   (`android/keystore/`, `android/keystore.properties`).
-- APKs are published only as GitHub release assets, and only after the
-  owner has played that exact build on their device. The owner decides when a
-  release is published and which one is Latest. (Decided 2026-10-03: public
-  repo and public APK releases.)
+- Do not publish APKs: no GitHub release assets, no other hosting.
+  (Decided 2026-12-22: the v0.4.10 and v0.4.15 releases were deleted to
+  lower takedown risk, since a built APK is a complete playable game with
+  Nintendo's assets. The repo stays public, source only.) A version is
+  marked with an annotated `vX.Y.Z` tag on the commit the owner played; the
+  APKs stay local in `port/out/release-X.Y.Z/`.
 - Commits use the fork owner's identity: Sam Ling
   <24444755+saaaml@users.noreply.github.com>, set in this repo's git
   config; never a personal email. Commits up to v0.4.0 (`4b6e386e8f`) are

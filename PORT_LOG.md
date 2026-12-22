@@ -13,6 +13,36 @@ Rules for this log:
 
 ---
 
+## 2026-12-22: APK releases taken down
+
+### Done
+
+- The 0.4.15 release notes were first rewritten to cover everything since
+  0.4.0 (kept locally in `port/out/release-0.4.15/release-notes.md`; the
+  original is `release-notes-original.md`).
+- Then, at the owner's request, the **v0.4.10 and v0.4.15 GitHub releases
+  were deleted** to lower DMCA risk: a built APK is a complete playable game
+  with Nintendo's graphics and music, which is what fan-game takedowns go
+  after; the decomp source is the same as long-public pret/expansion repos.
+  The v0.4.12 release had already gone (deleted earlier, not by this
+  session). Before deleting, the local APKs in `port/out/release-*/` were
+  checked against the release assets' SHA-256 (all match). Tags v0.4.10,
+  v0.4.12 and v0.4.15 stay on origin.
+- README: the download link is replaced by a note that only source is
+  shared and the APK is built with the Actions workflow. CLAUDE.md: the
+  release rule now says not to publish APKs; versions are marked by tags.
+
+### Next
+
+1. Nothing pending: the owner is playing through Kanto on 0.4.15 (SPEED
+   1.5x, FAST FORWARD SPEED 5x). If a crash is reported: `adb logcat -b
+   crash -d`, and `adb logcat -d | grep "\[assert\]"`. For a fixed build:
+   bump the version, the owner runs the workflow, install with the save
+   backup routine, and tag the played commit; no GitHub release.
+2. Older items: message box frames after a call; BAG scrolling.
+
+---
+
 ## 2026-12-21: asserts no longer hang; upstream 1.15.2 survey (0.4.11)
 
 ### Done
